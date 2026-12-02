@@ -5,11 +5,11 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Monster-Train-2-Modding-Group_Trainworks-Reloaded&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Monster-Train-2-Modding-Group_Trainworks-Reloaded)
 [![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=Monster-Train-2-Modding-Group_Trainworks-Reloaded&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=Monster-Train-2-Modding-Group_Trainworks-Reloaded)
 
-Modding Framework for Monster Train 2
+Core modding framework for Monster Train 2. Provides a schema-validated declarative JSON game data loader, runtime asset injection, localization, and framework for creating custom clans, cards, characters, relics, status effects, and keywords.
 
 ## How to Install
 
-(Note: Trainworks Reloaded is built as a BepInEx 5 mod. Install version 5, not 6.)
+Note: Trainworks Reloaded is built as a BepInEx 5 mod. Install version 5, not 6. This mod is usually installed automatically with a mod manager, if installing manually follow these steps.
 
 1. [Install BepInEx into Monster Train 2](https://docs.bepinex.dev/articles/user_guide/installation/index.html)
 2. Install our latest plugin and unzip it into the BepInEx plugins folder.
@@ -30,19 +30,19 @@ Check out the Wiki for an in-depth guide: https://github.com/Monster-Train-2-Mod
 
 But basically:
 1. Create a public Github Repository
-2. Go to  GitHub Settings → Developer Settings → Personal Access Tokens and generate a new token (classic) with read:packages and public_repo permissions
-3. Go settings -> Codespaces -> Secrets and create a new secret 'GH_PACKAGES_TOKEN' with that new token, assign it to that token.
-4. Go to Code and open up a Codespace
-5. run `pip install cookiecutter`
-6. run `cookiecutter https://github.com/Monster-Train-2-Modding-Group/Mod-Template.git`
-7. Fill out the cookiecutter command.
-7a. It will ask for a Namespace on Thunderstore, go ahead and make an account on thunderstore.com and create a namespace, elsewise you will need to customize the pipelines and thunderstore.toml later.
-7b. after running the command move the files generated out of the folder and into the root namespace.
-8. In the bottom left, github codespace will point out that there is a dev container change, press to rebuild. (do regular rebuild)
-9. run `dotnet nuget update source --username $GITHUB_USER --password $GH_PACKAGES_TOKEN monster-train-packages --store-password-in-clear-text`
-10. run `dotnet build`
-11. you will have built your first mod, commit and save and we can do the first release.
-12. Create a Github Release
+2. Go to GitHub Settings → Developer Settings → Personal Access Tokens and generate a new token (classic) with `read:packages` and `public_repo` permissions.
+3. Go to Settings → Codespaces → Secrets and create a new secret `GH_PACKAGES_TOKEN` with that new token, then assign it to the token.
+4. Go to Code and open up a Codespace.
+5. Run `pip install cookiecutter`.
+6. Run `cookiecutter https://github.com/Monster-Train-2-Modding-Group/Mod-Template.git`.
+7. Fill out the cookiecutter prompts:
+   - **7a.** It will ask for a Namespace on Thunderstore. Create an account on thunderstore.com and create a namespace, or you will need to customize the pipelines and `thunderstore.toml` later.
+   - **7b.** After running the command, move the generated files out of the subfolder and into the root namespace.
+8. In the bottom left, GitHub Codespace will point out that there is a dev container change—select to rebuild (do a regular rebuild).
+9. Run `dotnet nuget update source --username $GITHUB_USER --password $GH_PACKAGES_TOKEN monster-train-packages --store-password-in-clear-text`.
+10. Run `dotnet build`.
+11. You will have built your first mod—commit and save changes to prepare for your first release.
+12. Create a GitHub Release.
 
 ## Release Guide
 
