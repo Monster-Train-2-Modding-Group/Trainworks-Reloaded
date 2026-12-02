@@ -27,7 +27,7 @@ namespace TrainworksReloaded.Plugin.Patches
             var timestamp = DateTime.UtcNow.ToString("HH:mm:ss.ffffff");
             Plugin.Logger.LogInfo($"[{timestamp}] [InitializationPatch] Starting TrainworksReloaded initialization...");
 
-            var container = Railend.GetContainer();
+            var container = Railend.ActuallyGetContainerAndInitialize();
             InitializePatches(container);
 
             var logger = container.GetInstance<IModLogger<InitializationPatch>>();

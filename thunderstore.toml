@@ -4,8 +4,8 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "MT2"
 name = "Trainworks_Reloaded"
-versionNumber = "0.8.1"
-description = "A Data Loader and Injection Engine for Monster Train 2"
+versionNumber = "0.8.2"
+description = "Core modding framework for Monster Train 2. Provides a schema-validated declarative JSON game data loader, runtime asset injection, localization, and APIs for creating custom clans, cards, characters, relics, status effects, and keywords."
 websiteUrl = "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded"
 containsNsfwContent = false
 [package.dependencies]

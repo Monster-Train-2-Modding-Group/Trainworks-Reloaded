@@ -12,6 +12,7 @@ namespace TrainworksReloaded.Core
         private static readonly List<Action<Container>> PostContainerActions = [];
         private static readonly List<Action<Container>> PostFinalizerActions = [];
         private static readonly ManualLogSource logger = Logger.CreateLogSource("Railend");
+        private static bool Initialized = false;
         private static readonly Lazy<Container> container = new(() =>
         {
             var init = Railhead.GetBuilderForInit();
@@ -81,6 +82,22 @@ namespace TrainworksReloaded.Core
         }
 
         /// <summary>
+        /// Gets the container instance AFTER the framework is initialized.
+        /// 
+        /// It is preferable to use RailEnd.ConfigurePreAction if you need to do something with the Container.
+        /// </summary>
+        /// <returns></returns>
+        public static Container? GetContainer()
+        {
+            if (!Initialized)
+            {
+                logger.LogError("Attempt to get the Container instance before the framework is initialized. Use Railend.ConfigurePreAction to get the container");
+                return null;
+            }
+            return container.Value;
+        }
+
+        /// <summary>
         /// Do not run this function, it begins the initialization process.
         /// YOU WILL BREAK COMPATIBILITY.
         /// Let Trainworks run this!
@@ -88,8 +105,9 @@ namespace TrainworksReloaded.Core
         /// If you need the container instance. Use Railend.ConfigurePostAction
         /// and you will get passed the container instance which you can save at that point.
         /// </summary>
-        public static Container GetContainer()
+        internal static Container ActuallyGetContainerAndInitialize()
         {
+            Initialized = true;
             return container.Value;
         }
 
