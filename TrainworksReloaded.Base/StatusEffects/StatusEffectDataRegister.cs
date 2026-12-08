@@ -42,6 +42,8 @@ namespace TrainworksReloaded.Base.StatusEffects
             switch (identifierType)
             {
                 case RegisterIdentifierType.ReadableID:
+                    if (this.TryGetValue(identifier, out lookup))
+                        return true;
                     foreach (var effect in StatusEffectManager.Instance.GetAllStatusEffectsData().GetStatusEffectData())
                     {
                         if (effect.GetStatusId() == identifier)
@@ -52,6 +54,8 @@ namespace TrainworksReloaded.Base.StatusEffects
                     }
                     return false;
                 case RegisterIdentifierType.GUID:
+                    if (this.TryGetValue(identifier, out lookup))
+                        return true;
                     foreach (var effect in StatusEffectManager.Instance.GetAllStatusEffectsData().GetStatusEffectData())
                     {
                         if (effect.GetStatusId() == identifier)

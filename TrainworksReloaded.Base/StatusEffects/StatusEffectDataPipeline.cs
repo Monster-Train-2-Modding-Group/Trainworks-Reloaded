@@ -86,7 +86,6 @@ namespace TrainworksReloaded.Base.StatusEffects
             }
             AccessTools.Field(typeof(StatusEffectData), "statusEffectStateName").SetValue(data, fullyQualifiedName);
 
-            // The localization keys per status are generated based a based on a base key name.
             var baseKey = "StatusEffect_" + statusId;
 
             var localizationNameTerm = configuration.GetSection("names").ParseLocalizationTerm();
