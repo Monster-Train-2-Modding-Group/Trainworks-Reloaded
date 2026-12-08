@@ -64,8 +64,7 @@ namespace TrainworksReloaded.Base.Enums
             var name = key.GetId(TemplateConstants.CardTriggerEnum, id);
             CardTriggerType trigger = EnumAllocator<CardTriggerType>.CreateEnum(key, id);
 
-            // The localization keys per trigger are generated based a based on a base key name.
-            var baseKey = "CardTrigger_" + id;
+            var baseKey = "CardTrigger_" + name;
 
             var localizationNameTerm = configuration.GetSection("names").ParseLocalizationTerm();
             if (localizationNameTerm != null)
