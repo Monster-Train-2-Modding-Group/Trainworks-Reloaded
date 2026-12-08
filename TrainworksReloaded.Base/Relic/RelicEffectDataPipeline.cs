@@ -73,11 +73,13 @@ namespace TrainworksReloaded.Base.Relic
             var data = new RelicEffectData();
 
             // Handle effect class name
-            var effectStateName = config.GetSection("name").Value;
-            if (effectStateName == null)
+            var effectStateReference = config.GetSection("name").ParseReference();
+            if (effectStateReference == null)
                 return null;
 
-            var modReference = config.GetSection("mod_reference").Value ?? key;
+            var effectStateName = effectStateReference.id;
+            var modReference = effectStateReference.mod_reference ?? key;
+
             var assembly = atlas.PluginDefinitions.GetValueOrDefault(modReference)?.Assembly;
             if (
                 !effectStateName.GetFullyQualifiedName<RelicEffectBase>(
@@ -86,7 +88,7 @@ namespace TrainworksReloaded.Base.Relic
                 )
             )
             {
-                logger.Log(LogLevel.Error, $"Failed to load relic effect state name {effectStateName} in {effectId} mod {modReference}, Make sure the class exists in {modReference} and that the class inherits from RelicEffectBase.");
+                logger.Log(LogLevel.Error, $"Failed to load relic effect state name {effectStateReference} in {effectId} mod {modReference}, Make sure the class exists in {modReference} and that the class inherits from RelicEffectBase.");
                 return null;
             }
             AccessTools.Field(typeof(RelicEffectData), "relicEffectClassName").SetValue(data, fullyQualifiedName);
