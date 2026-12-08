@@ -13,7 +13,7 @@ namespace TrainworksReloaded.Plugin.Patches
         public static void Postfix(Dictionary<Team.Type, TriggerDictionaries> ___teamTriggerDictionaries)
         {
             // Guaranteed to be called after Trainworks initializes.
-            triggerRegister ??= Railend.GetContainer().GetInstance<IRegister<CharacterTriggerData.Trigger>>();
+            triggerRegister ??= Railend.GetContainer()!.GetInstance<IRegister<CharacterTriggerData.Trigger>>();
             Array team_types = Enum.GetValues(typeof(Team.Type));
 
             foreach (Team.Type item in team_types)

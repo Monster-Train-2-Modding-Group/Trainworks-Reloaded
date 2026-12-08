@@ -14,12 +14,12 @@ namespace TrainworksReloaded.Plugin.Patches
     {
         internal static Lazy<ClassAssetsDelegator> classAssetsDelegator = new(() =>
         {
-            return Railend.GetContainer().GetInstance<ClassAssetsDelegator>();
+            return Railend.GetContainer()!.GetInstance<ClassAssetsDelegator>();
         });
 
         internal static Lazy<SaveManager> SaveManager = new(() =>
         {
-            var client = Railend.GetContainer().GetInstance<GameDataClient>();
+            var client = Railend.GetContainer()!.GetInstance<GameDataClient>();
             if (client.TryGetProvider<SaveManager>(out var provider))
             {
                 return provider;

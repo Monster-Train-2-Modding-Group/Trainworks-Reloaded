@@ -45,7 +45,7 @@ namespace TrainworksReloaded.Plugin
     public class Plugin : BaseUnityPlugin
     {
         internal static new ManualLogSource Logger = new("TrainworksReloaded");
-        internal static Lazy<Container> Container = new(() => Railend.GetContainer());
+        internal static Lazy<Container?> Container = new(() => Railend.GetContainer());
         internal static Lazy<GameDataClient> Client = new(() => new GameDataClient());
 
         public void Awake()
@@ -469,7 +469,7 @@ namespace TrainworksReloaded.Plugin
         {
             var type = typeof(VfxRegister).Assembly.FindTypeByClassName(typeName);
             if (type == null) return null;
-            return Container.Value.GetInstance(type);
+            return Container.Value!.GetInstance(type);
         }
 
         internal static void AuditFrameworkPatches()
