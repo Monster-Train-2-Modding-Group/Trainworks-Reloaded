@@ -44,7 +44,7 @@ namespace TrainworksReloaded.Base.Scenarios
             if (sinReference != null)
             {
                 var id = sinReference.ToId(key, TemplateConstants.RelicData);
-                relicRegister.TryLookupId(id, out var lookup, out var _, sinReference.context);
+                relicRegister.TryLookupName(id, out var lookup, out var _, sinReference.context);
                 if (lookup is not SinsData)
                 {
                     logger.Log(LogLevel.Warning, $"Relic found is not a SinsData relic. Behavior may not be as expected.");
