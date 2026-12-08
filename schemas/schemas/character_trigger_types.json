@@ -5,7 +5,7 @@
     "character_trigger_types": {
       "type": "array",
       "uniqueItems": true,
-      "description": "A collection of trigger type definitions that specify how character triggers should behave and be displayed in the UI.",
+      "description": "A collection of trigger type definitions that specify how character triggers should behave and be displayed in the UI.  Note that on its own a definition does not do anything. Your mod must retrieve the trigger from the framework using Roundhouse.WhenReady see the tutorial on the topic - https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki/Custom-Triggers",
       "items": {
         "properties": {
           "descriptions": {

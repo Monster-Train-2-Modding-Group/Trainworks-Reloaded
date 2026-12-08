@@ -5,8 +5,8 @@
     "target_modes": {
       "type": "array",
       "uniqueItems": true,
-      "description": "A collection of target modes declarations. Note there is a limit to how many target modes can exist across all mods, only create one if absolutely necessary.",
-      "required": ["id"],
+      "description": "A collection of target modes declarations. Note there is a limit to how many target modes can exist across all mods, only create one if absolutely necessary, consider making a PR to add the trigger stage to Conductor if it is not heavily clan specific.",
+      "required": [ "id" ],
       "items": {
         "properties": {
           "id": {
