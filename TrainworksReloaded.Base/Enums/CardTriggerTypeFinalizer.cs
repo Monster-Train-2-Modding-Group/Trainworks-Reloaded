@@ -54,7 +54,8 @@ namespace TrainworksReloaded.Base.Enums
 
             logger.Log(LogLevel.Info, $"Finalizing Card Trigger {definition.Key} {definition.Id} path: {configuration.GetPath()}...");
 
-            var baseKey = "CardTrigger_" + id;
+            var name = key.GetId(TemplateConstants.CardTriggerEnum, definition.Id);
+            var baseKey = "CardTrigger_" + name;
 
             var triggerLocalizationDict = (Dictionary<CardTriggerType, string>)AccessTools
                 .Field(typeof(CardTriggerTypeMethods), "TriggerToLocalizationExpression").GetValue(null);

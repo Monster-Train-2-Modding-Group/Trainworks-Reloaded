@@ -57,7 +57,8 @@ namespace TrainworksReloaded.Base.Enums
 
             logger.Log(LogLevel.Info, $"Finalizing Character Trigger {definition.Key} {definition.Id} path: {configuration.GetPath()}...");
 
-            var baseKey = "CharacterTrigger_" + definition.Id;
+            var name = key.GetId(TemplateConstants.CharacterTriggerEnum, definition.Id);
+            var baseKey = "CharacterTrigger_" + name;
 
             var statusManager = StatusEffectManager.Instance;
             var statusEffectsDisplayData = (StatusEffectsDisplayData)AccessTools
