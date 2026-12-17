@@ -22,7 +22,7 @@ target = ""
 
 [[build.copy]]
 source = "./CHANGELOG.md"
-target = ""
+target = "CHANGELOG.md"
 
 [publish]
 repository = "https://thunderstore.io"
