@@ -4,7 +4,7 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "MT2"
 name = "Trainworks_Reloaded"
-versionNumber = "0.8.4"
+versionNumber = "0.8.5"
 description = "Core modding framework for Monster Train 2. Provides a schema-validated declarative JSON game data loader, runtime asset injection, localization, and APIs for creating custom clans, cards, characters, relics, status effects, and keywords."
 websiteUrl = "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded"
 containsNsfwContent = false
@@ -18,6 +18,10 @@ outdir = "./"
 
 [[build.copy]]
 source = "./plugin_build"
+target = ""
+
+[[build.copy]]
+source = "./CHANGELOG.md"
 target = ""
 
 [publish]

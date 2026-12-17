@@ -2,6 +2,9 @@
 
 namespace TrainworksReloaded.Base.Extensions
 {
+    /// <summary>
+    /// String extensions to form the ID Trainwroks uses for storage and to retrieve them from Registers.
+    /// </summary>
     public static class StringExtensions
     {
         internal static ManualLogSource Logger = BepInEx.Logging.Logger.CreateLogSource(nameof(StringExtensions));
