@@ -17,6 +17,17 @@
 - **Target only the latest version** of Trainworks-Reloaded. Do not add backward-compatibility shims for older versions; if needed, update the dependency versions in the mod's `.csproj` and `thunderstore.toml`.
 - **Keep logging minimal.** Generally only log in error cases. Avoid logging inside `CombatManager`, `CharacterState`, or any functions called from them, as per-frame or per-action logs can quickly produce massive log files.
 
+## Before Writing Any Harmony Patch
+- **Harmony patches are a last resort.** Before patching any game method, read its full body in `Assembly-CSharp.dll` (not just its signature) and check whether it already dispatches to:
+  1. `CardTraitState` virtual methods if the effect is on a Card (`CardData`)
+  2. `IRelicEffect` interfaces and subinterfaces (or `RelicEffect*` classes) if the effect is on an Artifact (`CollectibleRelicData`) or a `RelicData` subclass
+  3. `IRoomStateModifier` interfaces and subinterfaces if the effect is on a character (`CharacterData`)
+  4. `StatusEffectState` virtual methods if the effect is tied to a status effect
+  5. `CardEffectBase` subclasses or marker interfaces (e.g., `ICardEffectModify*`)
+  6. Existing triggers (`CardTriggerType`, `CharacterTriggerData.Trigger`)
+- If an extension point exists, implement that subclass/interface and wire it up in JSON instead of patching the caller.
+- If you still must write a Harmony patch, explain in a brief comment above the patch *why* no existing trait, effect, trigger, or interface could handle the behavior.
+
 ## Testing & Log Verification
 - **A clean compile is not proof a mod works.** After running the game to test a change, ask the user to provide `BepInEx/LogOutput.log` and `C:\Users\[USERNAME]\AppData\LocalLow\Shiny Shoe\MonsterTrain2\logfile.log` (or read them directly if available) and check both for errors, warnings, exceptions, and repeated assertion failures before considering the task complete.
 - **Watch for silent log spam:** *Monster Train 2* often logs silently when assertions fail without crashing or showing an in-game error. Any repeating message inside combat or per-frame code must be fixed immediately—unchecked loops can produce multi-gigabyte log files.
