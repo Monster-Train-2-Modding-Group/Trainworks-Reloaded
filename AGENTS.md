@@ -1,7 +1,8 @@
 # Trainworks-Reloaded — LLM & Agent Usage Guide
 
 ## Documentation
-- Official tutorials and JSON schemas are on the Wiki: https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki
+- Official tutorials are on the Wiki: https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki
+- Official Trainworks Schema is located in the latest release: https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json
 - GameData has been dumped in a Trainworks JSON schema-compliant format here: https://github.com/brandonandzeus/MonsterTrain2GameData
 
 ## Common LLM Mistakes (Anti-Patterns)
