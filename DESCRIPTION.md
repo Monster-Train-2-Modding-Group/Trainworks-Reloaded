@@ -16,10 +16,13 @@ For more details check out: https://github.com/Monster-Train-2-Modding-Group/Tra
 
 ## Compatibility
 
-Trainworks (and mods in general) are able to be installed on any system that BepInEx supports.
+Trainworks (and mods in general) are able to be installed on any system that [BepInEx](https://bepinex.com/) supports.
+
 Currently that is Windows, Linux, SteamDeck (SteamOS) and Android via the GameNative app (when installed with the version directly from their website).
-BepInEx (via Doorstop) does not currently support Monster Train 2's Apple Silicon (ARM64) MacOS build, so unfortunately folks with MT2 on Mac are not able to mod the game.
-Likewise modding is not supported on gaming consoles (XBox, PS5, Switch) as BepInEx does not work in these environments.
+
+BepInEx (via Doorstop) does not currently support Monster Train 2's Apple Silicon (ARM64) MacOS build, so unfortunately folks with MT2 on Mac will not be able to mod the game.
+
+Likewise, modding is not supported on gaming consoles (XBox, PS5, Switch) as BepInEx does not work in these environments.
 
 ## Changelog
 
