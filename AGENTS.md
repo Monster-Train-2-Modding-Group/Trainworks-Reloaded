@@ -2,6 +2,7 @@
 
 ## Documentation
 - Official tutorials and JSON schemas are on the Wiki: https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki
+- GameData has been dumped in a Trainworks JSON schema-compliant format here: https://github.com/brandonandzeus/MonsterTrain2GameData
 
 ## Common LLM Mistakes (Anti-Patterns)
 - **DO NOT** Harmony patch any methods defined in `Trainworks-Reloaded`, and do not use reflection to call non-public APIs in this framework.
@@ -11,10 +12,12 @@
 - **DO NOT** instantiate `GameData` objects in C# code (`CardData`, `CardUpgradeData`, `SpChallengeData`, `CharacterData`, `ClassData`, `CardEffectData`, `StoryEventData`, `MapNodeData`, `PyreArtifactData`, `RoomModifierData`, `RewardData` and subclasses, `RelicData` and subclasses, `ScenarioData`, `StatusEffectData`, `SubtypeData`, `CardTraitData`, `CharacterTriggerData`, `CardTriggerData`). Trainworks-Reloaded does not provide a C# API to build these objects—define them in JSON instead.
 - **DO NOT** implement a card's effect by checking the ID or asset name of the card being played. Prefer checking what traits (`CardTraitState`) are present on the card. If a card needs custom behavior, implement it in a `CardTraitState` subclass and check for that trait rather than matching a card name or ID.
 - **DO NOT** wrap `public` game methods or fields in `MethodInfo` / `FieldInfo` reflection helpers. Call them directly.
+- **DO NOT** pack all `GameData` into a single JSON file or one JSON file per type. Keep the file layout consistent with https://github.com/brandonandzeus/MonsterTrain2GameData and the Mod-Template you are working in (for example, when defining a card, put the card definition and everything it requires—except `linked_class`—in its own JSON file with the name of the card or item your are defining).
+- **Base new content on existing GameData.** When designing content, find a similar card or relic in https://github.com/brandonandzeus/MonsterTrain2GameData and model your JSON on it.
 - **Target only the latest version** of Trainworks-Reloaded. Do not add backward-compatibility shims for older versions; if needed, update the dependency versions in the mod's `.csproj` and `thunderstore.toml`.
 - **Keep logging minimal.** Generally only log in error cases. Avoid logging inside `CombatManager`, `CharacterState`, or any functions called from them, as per-frame or per-action logs can quickly produce massive log files.
 
 ## Testing & Log Verification
-- **A clean compile is not proof a mod works.** After running the game to test a change, ask the user to provide `BepInEx/LogOutput.log` and `C:\Users\[USERNAME]\AppData\LocalLow\Shiny Shoe\MonsterTrain2\logfile.log` (or read it directly if available) and check it for errors, warnings, exceptions, and repeated assertion failures before considering the task complete.
+- **A clean compile is not proof a mod works.** After running the game to test a change, ask the user to provide `BepInEx/LogOutput.log` and `C:\Users\[USERNAME]\AppData\LocalLow\Shiny Shoe\MonsterTrain2\logfile.log` (or read them directly if available) and check both for errors, warnings, exceptions, and repeated assertion failures before considering the task complete.
 - **Watch for silent log spam:** *Monster Train 2* often logs silently when assertions fail without crashing or showing an in-game error. Any repeating message inside combat or per-frame code must be fixed immediately—unchecked loops can produce multi-gigabyte log files.
-- **Do not silence warnings or swallow exceptions** with empty `try/catch` blocks to make logs look clean. Fix the underlying issue (typically an unregistered `GameData` object, bad ID, accessing a manager that is only non-NULL when in a battle (that is CombatManager is non-NULL), or unsupported Harmony patch).
+- **Do not silence warnings or swallow exceptions** with empty `try/catch` blocks to make logs look clean. Fix the underlying issue (typically an unregistered `GameData` object, bad ID, accessing a manager that is only non-null during battle such as `CombatManager`, or an unsupported Harmony patch).
