@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class EnhancerPoolDefinition(string key, EnhancerPool data, IConfiguration configuration)
+    internal class EnhancerPoolDefinition(string key, EnhancerPool data, IConfiguration configuration)
         : IDefinition<EnhancerPool>
     {
         public string Id { get; set; } = "";

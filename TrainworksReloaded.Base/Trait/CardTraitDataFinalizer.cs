@@ -7,7 +7,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Trait
 {
-    public class CardTraitDataFinalizer : IDataFinalizer
+    internal class CardTraitDataFinalizer : IDataFinalizer
     {
         private readonly IModLogger<CardTraitDataFinalizer> logger;
         private readonly ICache<IDefinition<CardTraitData>> cache;

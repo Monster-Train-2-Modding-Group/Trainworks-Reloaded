@@ -83,9 +83,8 @@ namespace TrainworksReloaded.Core
 
         /// <summary>
         /// Gets the container instance AFTER the framework is initialized.
-        /// 
-        /// It is preferable to use RailEnd.ConfigurePreAction if you need to do something with the Container.
         /// </summary>
+        /// <remarks>It is preferable to use <c>Railend.ConfigurePreAction</c> if you need to do something with the Container.</remarks>
         /// <returns></returns>
         public static Container? GetContainer()
         {
@@ -98,13 +97,14 @@ namespace TrainworksReloaded.Core
         }
 
         /// <summary>
-        /// Do not run this function, it begins the initialization process.
+        /// Do not use Reflection to call and run this function, it begins the initialization process.
         /// YOU WILL BREAK COMPATIBILITY.
         /// Let Trainworks run this!
-        /// 
-        /// If you need the container instance. Use Railend.ConfigurePostAction
-        /// and you will get passed the container instance which you can save at that point.
         /// </summary>
+        /// <remarks>
+        /// If you need the container instance. Use <c>Railend.ConfigurePostAction</c> and you will get passed the container instance which you can save at that point.
+        /// <see cref="Railend.ConfigurePostAction"/>
+        /// </remarks>
         internal static Container ActuallyGetContainerAndInitialize()
         {
             Initialized = true;

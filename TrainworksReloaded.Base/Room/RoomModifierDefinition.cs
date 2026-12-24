@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Room
 {
-    public class RoomModifierDefinition(
+    internal class RoomModifierDefinition(
         string key,
         RoomModifierData data,
         IConfiguration configuration

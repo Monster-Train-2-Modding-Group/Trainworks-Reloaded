@@ -9,7 +9,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Trait
 {
-    public class CardTraitDataPipeline : IDataPipeline<IRegister<CardTraitData>, CardTraitData>
+    internal class CardTraitDataPipeline : IDataPipeline<IRegister<CardTraitData>, CardTraitData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<CardTraitDataPipeline> logger;

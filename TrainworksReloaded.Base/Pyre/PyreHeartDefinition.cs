@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Pyre
 {
-    public class PyreHeartDefinition(string key, PyreHeartData data, IConfiguration configuration) : IDefinition<PyreHeartData>
+    internal class PyreHeartDefinition(string key, PyreHeartData data, IConfiguration configuration) : IDefinition<PyreHeartData>
     {
         public string Key { get; set; } = key;
         public PyreHeartData Data { get; set; } = data;

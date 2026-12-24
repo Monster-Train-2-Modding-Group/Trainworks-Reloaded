@@ -8,7 +8,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Tooltips
 {
-    public class AdditionalTooltipPipeline : IDataPipeline<IRegister<AdditionalTooltipData>, AdditionalTooltipData>
+    internal class AdditionalTooltipPipeline : IDataPipeline<IRegister<AdditionalTooltipData>, AdditionalTooltipData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<AdditionalTooltipPipeline> logger;

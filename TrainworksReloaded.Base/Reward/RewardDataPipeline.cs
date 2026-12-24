@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Reward
 {
-    public class RewardDataPipeline : IDataPipeline<IRegister<RewardData>, RewardData>
+    internal class RewardDataPipeline : IDataPipeline<IRegister<RewardData>, RewardData>
     {
         private readonly PluginAtlas atlas;
         private readonly IRegister<LocalizationTerm> termRegister;

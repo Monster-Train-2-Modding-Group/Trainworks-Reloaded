@@ -5,6 +5,9 @@ using TrainworksReloaded.Base.Extensions;
 
 namespace TrainworksReloaded.Base.Enums
 {
+    /// <summary>
+    /// Non-Public DO NOT use Reflection to create an instance of the class. You will break mods requesting Enums.
+    /// </summary>
     internal static class EnumAllocator<TEnum> where TEnum : Enum
     {
         private static IDictionary<string, TEnum> NameToEnum = new Dictionary<string, TEnum>();
@@ -33,9 +36,15 @@ namespace TrainworksReloaded.Base.Enums
     }
 
 
-    // Public facing EnumAllocator for enums that aren't referenced by any GameData.
-    // Want to keep this locked down only to those enums, everything else should have a Pipeline to create from JSON.
-    // Otherwise the timing with creating enum from code and it being referenced from within JSON could be confusing to modders.
+
+    /// <summary>
+    /// Public facing EnumAllocator for enums that aren't referenced by any GameData.
+    /// </summary>
+    /// <remarks>
+    /// If there is an enum that you need to extend and it is not present as a function here then please file a feature request
+    /// in the repository along with the use case for it.
+    /// DO NOT assign or Harmony Patch these functions to create enums as you will break the Enum Allocator causing collisions between mods.
+    /// </remarks>
     public static class EnumAllocator
     {
         public static Damage.Type CreateDamageType(string key, string id)

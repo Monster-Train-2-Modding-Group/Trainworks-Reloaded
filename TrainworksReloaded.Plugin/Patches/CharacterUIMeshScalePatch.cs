@@ -8,7 +8,7 @@ using UnityEngine;
 namespace TrainworksReloaded.Plugin.Patches
 {
     [HarmonyPatch(typeof(CharacterUIMesh), nameof(CharacterUIMesh.Setup))]
-    public class CharacterUIMeshScalePatch
+    internal class CharacterUIMeshScalePatch
     {
         // Patch scales up QuadDefault by the requested scale from construction afterwards.
         // Patch overrides the scaling set by the Setup function which sets it to the size of the sprite.

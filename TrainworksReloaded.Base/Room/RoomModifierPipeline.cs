@@ -9,7 +9,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Room
 {
-    public class RoomModifierPipeline : IDataPipeline<IRegister<RoomModifierData>, RoomModifierData>
+    internal class RoomModifierPipeline : IDataPipeline<IRegister<RoomModifierData>, RoomModifierData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<RoomModifierPipeline> logger;

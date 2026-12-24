@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Effect
 {
-    public class CardEffectDataPipeline : IDataPipeline<IRegister<CardEffectData>, CardEffectData>
+    internal class CardEffectDataPipeline : IDataPipeline<IRegister<CardEffectData>, CardEffectData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<CardEffectDataPipeline> logger;

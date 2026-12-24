@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.CardUpgrade
 {
-    public class CardUpgradeMaskPipeline : IDataPipeline<IRegister<CardUpgradeMaskData>, CardUpgradeMaskData>
+    internal class CardUpgradeMaskPipeline : IDataPipeline<IRegister<CardUpgradeMaskData>, CardUpgradeMaskData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<CardUpgradeMaskPipeline> logger;

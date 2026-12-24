@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Map
 {
-    public class MapNodeDefinition(string key, MapNodeData data, IConfiguration configuration)
+    internal class MapNodeDefinition(string key, MapNodeData data, IConfiguration configuration)
         : IDefinition<MapNodeData>
     {
         public string Key { get; set; } = key;

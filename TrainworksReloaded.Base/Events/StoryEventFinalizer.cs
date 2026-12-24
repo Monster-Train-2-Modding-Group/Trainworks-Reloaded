@@ -22,7 +22,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Events
 {
-    public class StoryEventFinalizer : IDataFinalizer
+    internal class StoryEventFinalizer : IDataFinalizer
     {
         private readonly PluginAtlas atlas;
         private readonly SaveManager saveManager;

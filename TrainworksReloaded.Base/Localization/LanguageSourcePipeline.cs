@@ -9,7 +9,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Localization
 {
-    public class LanguageSourcePipeline : IDataPipeline<IRegister<LanguageSource>, LanguageSource>
+    internal class LanguageSourcePipeline : IDataPipeline<IRegister<LanguageSource>, LanguageSource>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<LanguageSourcePipeline> logger;

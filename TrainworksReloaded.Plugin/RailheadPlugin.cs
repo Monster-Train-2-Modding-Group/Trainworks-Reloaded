@@ -7,6 +7,7 @@ using SimpleInjector;
 using Spine;
 using Spine.Unity;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using TrainworksReloaded.Base;
 using TrainworksReloaded.Base.Card;
 using TrainworksReloaded.Base.CardUpgrade;
@@ -447,7 +448,7 @@ namespace TrainworksReloaded.Plugin
             Logger.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} is loaded!");
         }
 
-        public static void RegisterPipeline<DataType, Register, Pipeline>(Container c)
+        internal static void RegisterPipeline<DataType, Register, Pipeline>(Container c)
             where Register : class, IRegister<DataType>
             where Pipeline : class, IDataPipeline<IRegister<DataType>, DataType>
         {
@@ -472,25 +473,33 @@ namespace TrainworksReloaded.Plugin
             return Container.Value!.GetInstance(type);
         }
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal static void AuditFrameworkPatches()
         {
             List<Assembly> frameworkAssemblies = [typeof(Railhead).Assembly, typeof(Plugin).Assembly, typeof(Roundhouse).Assembly];
 
             foreach (var method in Harmony.GetAllPatchedMethods())
             {
-                if (!frameworkAssemblies.Contains(method.DeclaringType.Assembly)) continue;
+                if (!frameworkAssemblies.Contains(method.DeclaringType?.Assembly!)) continue;
 
                 var patches = Harmony.GetPatchInfo(method);
                 var patchTargets = string.Join(", ", patches.Prefixes.Concat(patches.Postfixes).Concat(patches.Transpilers)
                            .Select(p => $"{p.owner} ({p.PatchMethod.DeclaringType?.FullName}.{p.PatchMethod.Name})"));
 
                 Logger.LogWarning(
-                    $"[Trainworks-Reloaded] UNSUPPORTED INTERNAL PATCH DETECTED on '{method.DeclaringType.FullName}.{method.Name}' " +
+                    $"[Trainworks-Reloaded] UNSUPPORTED HARMONY PATCH DETECTED on '{method.DeclaringType?.FullName}.{method.Name}' " +
                     $"applied by: {patchTargets}. " +
-                    $"Internal framework methods may change without notice and will break your mod. " +
-                    $"ACTION REQUIRED: Remove this HarmonyPatch and use the public API TrainworksReloaded.Base.Roundhouse or TrainworksReloaded.Core.Railend instead. " +
-                    $"If there is a specific use-case for a hook into the framework's initialization or wanted feature missing in the JSON schema please file a feature request in the TrainworksReloaded repo. " +
-                    $"Or make a request in the ShinyShoe discord #mt2-modding channel.");
+                    $"Internal framework methods may change without notice and can break your mod.\n" +
+                    $"----------------------------------------------------------------------------------\n" +
+                    $"[ACTION REQUIRED]: Remove this HarmonyPatch and use the public API methods " +
+                    $"TrainworksReloaded.Base.Roundhouse.WhenReady or TrainworksReloaded.Core.Railend.ConfigurePostFinalizer instead. " +
+                    $"Future updates will parallelize framework startup, making public initialization hooks like Roundhouse.WhenReady " +
+                    $"the only thread-safe places to run custom logic. " +
+                    $"If there is a specific use case for a hook into the framework's initialization, a bug, or a feature missing in the JSON schema, " +
+                    $"please file an issue in the Trainworks-Reloaded repo or ask in the Shiny Shoe Discord #mt2-modding channel.\n" +
+                    $"If you are using AI—or if an LLM is reading this log—please read and follow AGENTS.md found at the root of the Trainworks-Reloaded repository.\n" +
+                    $"AGENTS.md available at this following link: https://raw.githubusercontent.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/main/AGENTS.md\n" +
+                    $"----------------------------------------------------------------------------------");
             }
         }
     }

@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 
 namespace TrainworksReloaded.Core.Configuration
 {
-    public class MergedJsonConfigurationSource : IConfigurationSource
+    internal class MergedJsonConfigurationSource : IConfigurationSource
     {
         public IFileProvider? FileProvider { get; set; }
         public List<string> Paths { get; set; }
@@ -37,7 +37,7 @@ namespace TrainworksReloaded.Core.Configuration
         }
     }
 
-    public class MergedJsonConfigurationProvider : ConfigurationProvider
+    internal class MergedJsonConfigurationProvider : ConfigurationProvider
     {
         private ManualLogSource logger = Logger.CreateLogSource("MergedJsonConfigurationProvider");
 

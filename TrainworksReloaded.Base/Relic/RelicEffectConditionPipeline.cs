@@ -8,7 +8,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class RelicEffectConditionPipeline : IDataPipeline<IRegister<RelicEffectCondition>, RelicEffectCondition>
+    internal class RelicEffectConditionPipeline : IDataPipeline<IRegister<RelicEffectCondition>, RelicEffectCondition>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<RelicEffectConditionPipeline> logger;

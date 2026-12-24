@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class CardTriggerTypeDefinition(
+    internal class CardTriggerTypeDefinition(
         string key,
         CardTriggerType data,
         IConfiguration configuration

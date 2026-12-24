@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Pyre
 {
-    public class PyreHeartDataFinalizer : IDataFinalizer
+    internal class PyreHeartDataFinalizer : IDataFinalizer
     {
         private readonly IModLogger<PyreHeartDataFinalizer> logger;
         private readonly ICache<IDefinition<PyreHeartData>> cache;

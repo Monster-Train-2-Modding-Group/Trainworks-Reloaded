@@ -11,7 +11,7 @@ using static CharacterChatterData;
 
 namespace TrainworksReloaded.Base.Character
 {
-    public class CharacterChatterPipeline : IDataPipeline<IRegister<CharacterChatterData>, CharacterChatterData>
+    internal class CharacterChatterPipeline : IDataPipeline<IRegister<CharacterChatterData>, CharacterChatterData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<CharacterChatterPipeline> logger;

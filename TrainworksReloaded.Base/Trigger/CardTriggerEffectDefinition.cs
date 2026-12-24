@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Trigger
 {
-    public class CardTriggerEffectDefinition(
+    internal class CardTriggerEffectDefinition(
         string key,
         CardTriggerEffectData data,
         IConfiguration configuration

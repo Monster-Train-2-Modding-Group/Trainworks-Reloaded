@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Class
 {
-    public class ClassCardStyleDefinition(
+    internal class ClassCardStyleDefinition(
         string key,
         ClassCardStyle data,
         IConfiguration configuration

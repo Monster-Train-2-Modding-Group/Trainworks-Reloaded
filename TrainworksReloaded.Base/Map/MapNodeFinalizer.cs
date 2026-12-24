@@ -10,7 +10,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Map
 {
-    public class MapNodeFinalizer : IDataFinalizer
+    internal class MapNodeFinalizer : IDataFinalizer
     {
         private readonly IModLogger<MapNodeFinalizer> logger;
         private readonly ICache<IDefinition<MapNodeData>> cache;

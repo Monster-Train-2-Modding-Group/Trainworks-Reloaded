@@ -15,7 +15,7 @@ using static CharacterUI;
 namespace TrainworksReloaded.Base.Prefab
 {
 
-    public class GameObjectStoryEventArtFinalizer : IDataFinalizer
+    internal class GameObjectStoryEventArtFinalizer : IDataFinalizer
     {
         private readonly IModLogger<GameObjectStoryEventArtFinalizer> logger;
         private readonly ICache<IDefinition<GameObject>> cache;

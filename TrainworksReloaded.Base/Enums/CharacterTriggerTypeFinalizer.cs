@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class CharacterTriggerTypeFinalizer : IDataFinalizer
+    internal class CharacterTriggerTypeFinalizer : IDataFinalizer
     {
         private readonly Lazy<SaveManager> SaveManager;
         private readonly GameDataClient client;

@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Effect
 {
-    public class CardEffectDefinition(string key, CardEffectData data, IConfiguration configuration)
+    internal class CardEffectDefinition(string key, CardEffectData data, IConfiguration configuration)
         : IDefinition<CardEffectData>
     {
         public string Key { get; set; } = key;

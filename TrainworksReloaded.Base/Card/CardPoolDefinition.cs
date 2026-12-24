@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Card
 {
-    public class CardPoolDefinition(string key, CardPool data, IConfiguration configuration)
+    internal class CardPoolDefinition(string key, CardPool data, IConfiguration configuration)
         : IDefinition<CardPool>
     {
         public string Id { get; set; } = "";

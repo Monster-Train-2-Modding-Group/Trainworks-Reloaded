@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Class
 {
-    public class ClassDataPipeline : IDataPipeline<IRegister<ClassData>, ClassData>
+    internal class ClassDataPipeline : IDataPipeline<IRegister<ClassData>, ClassData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<ClassDataPipeline> logger;

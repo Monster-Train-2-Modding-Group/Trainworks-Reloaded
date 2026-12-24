@@ -10,7 +10,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class CharacterTriggerTypePipeline
+    internal class CharacterTriggerTypePipeline
         : IDataPipeline<IRegister<CharacterTriggerData.Trigger>, CharacterTriggerData.Trigger>
     {
         private readonly PluginAtlas atlas;

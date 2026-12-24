@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class GameObjectFinalizer(
+    internal class GameObjectFinalizer(
         IRegister<GameObject> gameObjectRegister,
         ICache<IDefinition<GameObject>> cache
         ) : IDataFinalizer

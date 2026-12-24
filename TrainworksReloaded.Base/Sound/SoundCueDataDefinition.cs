@@ -4,7 +4,7 @@ using static ShinyShoe.Audio.CoreSoundEffectData;
 
 namespace TrainworksReloaded.Base.Sound
 {
-    public class SoundCueDataDefinition(string key, SoundCueDefinition data, IConfiguration configuration)
+    internal class SoundCueDataDefinition(string key, SoundCueDefinition data, IConfiguration configuration)
         : IDefinition<SoundCueDefinition>
     {
         public string Key { get; set; } = key;

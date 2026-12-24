@@ -10,7 +10,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class StatusEffectTriggerStagePipeline : IDataPipeline<IRegister<StatusEffectData.TriggerStage>, StatusEffectData.TriggerStage>
+    internal class StatusEffectTriggerStagePipeline : IDataPipeline<IRegister<StatusEffectData.TriggerStage>, StatusEffectData.TriggerStage>
     {
         private readonly PluginAtlas atlas;
 

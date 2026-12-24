@@ -11,7 +11,7 @@ using static ShinyShoe.Audio.CoreSoundEffectData;
 
 namespace TrainworksReloaded.Base.Reward
 {
-    public class RewardDataFinalizer : IDataFinalizer
+    internal class RewardDataFinalizer : IDataFinalizer
     {
         private readonly IModLogger<RewardDataFinalizer> logger;
         private readonly ICache<IDefinition<RewardData>> cache;

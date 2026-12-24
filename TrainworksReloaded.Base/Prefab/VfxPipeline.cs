@@ -8,7 +8,7 @@ using UnityEngine.AddressableAssets;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class VfxPipeline : IDataPipeline<IRegister<VfxAtLoc>, VfxAtLoc>
+    internal class VfxPipeline : IDataPipeline<IRegister<VfxAtLoc>, VfxAtLoc>
     {
         private readonly PluginAtlas atlas;
 

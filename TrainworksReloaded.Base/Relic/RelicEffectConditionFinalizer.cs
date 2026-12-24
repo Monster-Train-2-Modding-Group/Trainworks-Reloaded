@@ -6,7 +6,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class RelicEffectConditionFinalizer : IDataFinalizer
+    internal class RelicEffectConditionFinalizer : IDataFinalizer
     {
         private readonly IModLogger<RelicEffectConditionFinalizer> logger;
         private readonly ICache<IDefinition<RelicEffectCondition>> cache;

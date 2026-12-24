@@ -10,7 +10,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.StatusEffects
 {
-    public class StatusEffectDataFinalizer : IDataFinalizer
+    internal class StatusEffectDataFinalizer : IDataFinalizer
     {
         private readonly IModLogger<StatusEffectDataFinalizer> logger;
         private readonly ICache<IDefinition<StatusEffectData>> cache;

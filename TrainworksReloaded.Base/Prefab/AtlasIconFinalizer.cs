@@ -6,7 +6,7 @@ using UnityEngine.TextCore;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class AtlasIconFinalizer(
+    internal class AtlasIconFinalizer(
         ICache<IDefinition<Texture2D>> cache
         ) : IDataFinalizer
     {

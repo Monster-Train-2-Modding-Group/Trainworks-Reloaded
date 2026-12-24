@@ -12,7 +12,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Pyre
 {
-    public class PyreHeartDataPipeline : IDataPipeline<IRegister<PyreHeartData>, PyreHeartData>
+    internal class PyreHeartDataPipeline : IDataPipeline<IRegister<PyreHeartData>, PyreHeartData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<PyreHeartDataPipeline> logger;

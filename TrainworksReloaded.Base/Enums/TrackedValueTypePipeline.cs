@@ -9,7 +9,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class TrackedValueTypePipeline : IDataPipeline<IRegister<CardStatistics.TrackedValueType>, CardStatistics.TrackedValueType>
+    internal class TrackedValueTypePipeline : IDataPipeline<IRegister<CardStatistics.TrackedValueType>, CardStatistics.TrackedValueType>
     {
         private readonly PluginAtlas atlas;
 

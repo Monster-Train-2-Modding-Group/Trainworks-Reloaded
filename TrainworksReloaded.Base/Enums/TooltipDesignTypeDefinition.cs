@@ -6,7 +6,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class TooltipDesignTypeDefinition(
+    internal class TooltipDesignTypeDefinition(
         string key,
         TooltipDesigner.TooltipDesignType data,
         IConfiguration configuration

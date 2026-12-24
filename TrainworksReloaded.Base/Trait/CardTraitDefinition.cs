@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Trait
 {
-    public class CardTraitDefinition(string key, CardTraitData data, IConfiguration configuration)
+    internal class CardTraitDefinition(string key, CardTraitData data, IConfiguration configuration)
         : IDefinition<CardTraitData>
     {
         public string Key { get; set; } = key;

@@ -4,7 +4,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class RelicDataDefinition(string key, RelicData data, RelicData copyData, OverrideMode overrideMode, IConfiguration configuration)
+    internal class RelicDataDefinition(string key, RelicData data, RelicData copyData, OverrideMode overrideMode, IConfiguration configuration)
         : IDefinition<RelicData>
     {
         public string Key { get; set; } = key;

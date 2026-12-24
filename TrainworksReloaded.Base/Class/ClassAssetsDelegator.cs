@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Class
 {
-    public class ClassAssetsDelegator
+    internal class ClassAssetsDelegator
     {
         internal readonly IDictionary<string, List<GameObject>> ClassCharacterDisplays = new Dictionary<string, List<GameObject>>();
         internal readonly IDictionary<string, Sprite> ClassCardDraftIcons = new Dictionary<string, Sprite>();

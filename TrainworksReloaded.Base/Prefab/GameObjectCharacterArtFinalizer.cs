@@ -19,7 +19,7 @@ using static RotaryHeart.Lib.DataBaseExample;
 namespace TrainworksReloaded.Base.Prefab
 {
 
-    public class GameObjectCharacterArtFinalizer : IDataFinalizer
+    internal class GameObjectCharacterArtFinalizer : IDataFinalizer
     {
         private readonly IModLogger<GameObjectCharacterArtFinalizer> logger;
         private readonly ICache<IDefinition<GameObject>> cache;

@@ -7,7 +7,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class EnhancerPoolPipeline : IDataPipeline<IRegister<EnhancerPool>, EnhancerPool>
+    internal class EnhancerPoolPipeline : IDataPipeline<IRegister<EnhancerPool>, EnhancerPool>
     {
         private readonly PluginAtlas atlas;
         private readonly IInstanceGenerator<EnhancerPool> generator;

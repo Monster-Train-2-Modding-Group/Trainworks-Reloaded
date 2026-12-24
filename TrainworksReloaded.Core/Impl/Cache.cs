@@ -4,7 +4,7 @@ namespace TrainworksReloaded.Core.Impl
 {
     public class Cache<T> : ICache<T>
     {
-        public List<T> Values { get; set; } = new List<T>();
+        public List<T> Values { get; set; } = [];
 
         public void AddToCache(T item)
         {

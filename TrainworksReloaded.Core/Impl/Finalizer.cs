@@ -2,7 +2,7 @@
 
 namespace TrainworksReloaded.Core.Impl
 {
-    public class Finalizer
+    internal class Finalizer
     {
         private readonly IEnumerable<IDataFinalizer> dataFinalizers;
 

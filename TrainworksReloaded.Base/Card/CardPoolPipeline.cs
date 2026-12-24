@@ -8,7 +8,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Card
 {
-    public class CardPoolPipeline : IDataPipeline<IRegister<CardPool>, CardPool>
+    internal class CardPoolPipeline : IDataPipeline<IRegister<CardPool>, CardPool>
     {
         private readonly PluginAtlas atlas;
         private readonly IInstanceGenerator<CardPool> generator;

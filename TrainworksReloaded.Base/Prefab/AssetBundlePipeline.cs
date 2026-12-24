@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class AssetBundlePipeline : IDataPipeline<IRegister<AssetBundle>, AssetBundle>
+    internal class AssetBundlePipeline : IDataPipeline<IRegister<AssetBundle>, AssetBundle>
     {
         private readonly PluginAtlas atlas;
         private IModLogger<AssetBundlePipeline> logger;

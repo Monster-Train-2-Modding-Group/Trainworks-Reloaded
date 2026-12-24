@@ -13,6 +13,8 @@
     <PackageReference Include="BepInEx.Core" Version="5.4.21" />
     <PackageReference Include="CsvHelper" Version="33.*" />
     <PackageReference Include="NVorbis" Version="0.10.5" />
+    <InternalsVisibleTo Include="TrainworksReloaded.Plugin" />
+    <InternalsVisibleTo Include="TrainworksReloaded.Test" />
   </ItemGroup>
 
   <ItemGroup>

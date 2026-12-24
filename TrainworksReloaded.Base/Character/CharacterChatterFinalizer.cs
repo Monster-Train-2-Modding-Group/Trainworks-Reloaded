@@ -7,7 +7,7 @@ using static CharacterChatterData;
 
 namespace TrainworksReloaded.Base.Character
 {
-    public class CharacterChatterFinalizer : IDataFinalizer
+    internal class CharacterChatterFinalizer : IDataFinalizer
     {
         private readonly IModLogger<CharacterChatterFinalizer> logger;
         private readonly ICache<IDefinition<CharacterChatterData>> cache;

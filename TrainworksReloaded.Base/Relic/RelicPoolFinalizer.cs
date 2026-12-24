@@ -8,7 +8,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class RelicPoolFinalizer : IDataFinalizer
+    internal class RelicPoolFinalizer : IDataFinalizer
     {
         private readonly IModLogger<RelicPoolFinalizer> logger;
         private readonly ICache<IDefinition<RelicPool>> cache;

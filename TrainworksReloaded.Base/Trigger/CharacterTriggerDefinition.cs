@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Trigger
 {
-    public class CharacterTriggerDefinition(
+    internal class CharacterTriggerDefinition(
         string key,
         CharacterTriggerData data,
         IConfiguration configuration

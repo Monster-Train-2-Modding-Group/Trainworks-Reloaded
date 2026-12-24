@@ -7,7 +7,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class SoulPoolPipeline : IDataPipeline<IRegister<SoulPool>, SoulPool>
+    internal class SoulPoolPipeline : IDataPipeline<IRegister<SoulPool>, SoulPool>
     {
         private readonly PluginAtlas atlas;
         private readonly IInstanceGenerator<SoulPool> generator;

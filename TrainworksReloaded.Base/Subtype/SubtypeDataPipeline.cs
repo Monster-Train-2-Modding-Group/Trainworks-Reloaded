@@ -8,7 +8,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Subtype
 {
-    public class SubtypeDataPipeline : IDataPipeline<IRegister<SubtypeData>, SubtypeData>
+    internal class SubtypeDataPipeline : IDataPipeline<IRegister<SubtypeData>, SubtypeData>
     {
         private readonly PluginAtlas atlas;
         private readonly IRegister<LocalizationTerm> termRegister;

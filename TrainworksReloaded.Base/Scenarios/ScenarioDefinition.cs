@@ -4,7 +4,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Scenarios
 {
-    public class ScenarioDefinition(string key, ScenarioData data, ScenarioData copyData, OverrideMode overrideMode, IConfiguration configuration) : IDefinition<ScenarioData>
+    internal class ScenarioDefinition(string key, ScenarioData data, ScenarioData copyData, OverrideMode overrideMode, IConfiguration configuration) : IDefinition<ScenarioData>
     {
         public string Key { get; set; } = key;
         public ScenarioData Data { get; set; } = data;

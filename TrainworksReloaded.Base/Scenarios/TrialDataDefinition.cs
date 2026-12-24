@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Trials
 {
-    public class TrialDataDefinition(string key, TrialData data, IConfiguration configuration) : IDefinition<TrialData>
+    internal class TrialDataDefinition(string key, TrialData data, IConfiguration configuration) : IDefinition<TrialData>
     {
         public string Key { get; set; } = key;
         public TrialData Data { get; set; } = data;

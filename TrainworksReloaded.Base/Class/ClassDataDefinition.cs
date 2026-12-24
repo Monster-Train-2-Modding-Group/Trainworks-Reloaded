@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Class
 {
-    public class ClassDataDefinition(
+    internal class ClassDataDefinition(
         string key,
         ClassData data,
         IConfiguration configuration,

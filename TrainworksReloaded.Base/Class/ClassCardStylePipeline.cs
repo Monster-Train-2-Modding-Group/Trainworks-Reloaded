@@ -10,7 +10,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Class
 {
-    public class ClassCardStylePipeline
+    internal class ClassCardStylePipeline
         : IDataPipeline<IRegister<ClassCardStyle>, ClassCardStyle>
     {
         private readonly PluginAtlas atlas;

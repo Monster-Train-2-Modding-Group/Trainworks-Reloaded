@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class VfxDefinition(string key, VfxAtLoc data, IConfiguration configuration)
+    internal class VfxDefinition(string key, VfxAtLoc data, IConfiguration configuration)
         : IDefinition<VfxAtLoc>
     {
         public string Key { get; set; } = key;

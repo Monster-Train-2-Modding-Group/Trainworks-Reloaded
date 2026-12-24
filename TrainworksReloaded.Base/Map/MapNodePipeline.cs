@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Map
 {
-    public class MapNodePipeline : IDataPipeline<IRegister<MapNodeData>, MapNodeData>
+    internal class MapNodePipeline : IDataPipeline<IRegister<MapNodeData>, MapNodeData>
     {
         private readonly PluginAtlas atlas;
         private readonly IRegister<LocalizationTerm> termRegister;

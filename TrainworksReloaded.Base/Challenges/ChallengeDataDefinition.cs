@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Challenges
 {
-    public class ChallengeDataDefinition(
+    internal class ChallengeDataDefinition(
         string key,
         SpChallengeData data,
         IConfiguration configuration,

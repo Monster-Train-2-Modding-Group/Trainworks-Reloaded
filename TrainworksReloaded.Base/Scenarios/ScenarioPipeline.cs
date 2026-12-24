@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Scenarios
 {
-    public class ScenarioPipeline : IDataPipeline<IRegister<ScenarioData>, ScenarioData>
+    internal class ScenarioPipeline : IDataPipeline<IRegister<ScenarioData>, ScenarioData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<ScenarioPipeline> logger;

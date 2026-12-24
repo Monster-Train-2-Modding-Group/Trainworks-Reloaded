@@ -5,8 +5,11 @@ using static BattleTriggeredEvents;
 
 namespace TrainworksReloaded.Plugin.Patches
 {
+    /// <summary>
+    /// Patch to get trigger replays working.
+    /// </summary>
     [HarmonyPatch(typeof(BattleTriggeredEvents), nameof(BattleTriggeredEvents.Init))]
-    public class CustomBattleTriggeredEventsPatch
+    internal class CustomBattleTriggeredEventsPatch
     {
         private static IRegister<CharacterTriggerData.Trigger>? triggerRegister;
 

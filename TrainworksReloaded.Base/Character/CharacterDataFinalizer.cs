@@ -20,7 +20,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Character
 {
-    public class CharacterDataFinalizer : IDataFinalizer
+    internal class CharacterDataFinalizer : IDataFinalizer
     {
         private readonly IModLogger<CharacterDataFinalizer> logger;
         private readonly ICache<IDefinition<CharacterData>> cache;

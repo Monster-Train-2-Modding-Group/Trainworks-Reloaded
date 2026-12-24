@@ -7,7 +7,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class TooltipDesignTypePipeline : IDataPipeline<IRegister<TooltipDesigner.TooltipDesignType>, TooltipDesigner.TooltipDesignType>
+    internal class TooltipDesignTypePipeline : IDataPipeline<IRegister<TooltipDesigner.TooltipDesignType>, TooltipDesigner.TooltipDesignType>
     {
         private readonly PluginAtlas atlas;
 

@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Events
 {
-    public class StoryEventDefinition(string key, string id, StoryEventData data, IConfiguration configuration) : IDefinition<StoryEventData>
+    internal class StoryEventDefinition(string key, string id, StoryEventData data, IConfiguration configuration) : IDefinition<StoryEventData>
     {
         public string Id { get; set; } = id;
         public string Key { get; set; } = key;

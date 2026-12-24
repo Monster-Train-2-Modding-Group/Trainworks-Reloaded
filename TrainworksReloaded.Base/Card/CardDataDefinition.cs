@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Card
 {
-    public class CardDataDefinition(
+    internal class CardDataDefinition(
         string key,
         CardData data,
         IConfiguration configuration,

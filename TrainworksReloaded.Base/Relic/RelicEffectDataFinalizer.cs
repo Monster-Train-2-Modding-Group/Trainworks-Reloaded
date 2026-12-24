@@ -15,7 +15,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class RelicEffectDataFinalizer : IDataFinalizer
+    internal class RelicEffectDataFinalizer : IDataFinalizer
     {
         private readonly IModLogger<RelicEffectDataFinalizer> logger;
         private readonly ICache<IDefinition<RelicEffectData>> cache;

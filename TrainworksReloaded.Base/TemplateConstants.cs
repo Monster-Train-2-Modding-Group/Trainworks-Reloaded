@@ -2,6 +2,14 @@
 
 namespace TrainworksReloaded.Base
 {
+    /// <summary>
+    /// A set of constants for referring to various GameData objects
+    /// </summary>
+    /// <remarks>
+    /// Do not assume a GameData's ID. IDs are internal to the framework.
+    /// To get a fully qualified ID use <c>MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstant.[Field], "IdOfThatType")</c>
+    /// Do not simply compare if the ID EndsWith "IdOfThatType" you will cause mod collisions if two mods define an object with the same ID.
+    /// </remarks>
     public static class TemplateConstants
     {
         public const string Effect = "Effect";

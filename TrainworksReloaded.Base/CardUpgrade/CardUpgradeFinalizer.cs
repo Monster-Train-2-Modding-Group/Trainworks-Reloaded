@@ -11,7 +11,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.CardUpgrade
 {
-    public class CardUpgradeFinalizer : IDataFinalizer
+    internal class CardUpgradeFinalizer : IDataFinalizer
     {
         private readonly IModLogger<CardUpgradeFinalizer> logger;
         private readonly ICache<IDefinition<CardUpgradeData>> cache;

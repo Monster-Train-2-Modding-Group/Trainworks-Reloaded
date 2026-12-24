@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Reward
 {
-    public class RewardDataDefinition(string key, RewardData data, IConfiguration configuration)
+    internal class RewardDataDefinition(string key, RewardData data, IConfiguration configuration)
         : IDefinition<RewardData>
     {
         public string Key { get; set; } = key;

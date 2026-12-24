@@ -1,20 +1,18 @@
 ﻿using SimpleInjector;
 using Spine.Unity;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using TrainworksReloaded.Base.Extensions;
 using TrainworksReloaded.Core.Interfaces;
 using UnityEngine;
 using static CardStatistics;
 using static ShinyShoe.Audio.CoreSoundEffectData;
-using static StatusEffectData;
 using static TooltipDesigner;
 
 namespace TrainworksReloaded.Base
 {
     /// <summary>
     /// Helper class to query for GameData.
+    /// This class is preferreed over manually getting IRegister objects from the framework
+    /// as this class handles computations of the fully qualified ID for the GameData objects you request.
     /// </summary>
     public class GameDataManager
     {

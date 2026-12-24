@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Trials
 {
-    public class TrialDataPipeline : IDataPipeline<IRegister<TrialData>, TrialData>
+    internal class TrialDataPipeline : IDataPipeline<IRegister<TrialData>, TrialData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<TrialDataPipeline> logger;

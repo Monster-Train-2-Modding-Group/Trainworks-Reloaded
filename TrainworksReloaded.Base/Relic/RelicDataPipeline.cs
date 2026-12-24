@@ -15,7 +15,7 @@ using UnityEngine.UI.Extensions;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class RelicDataPipeline : IDataPipeline<IRegister<RelicData>, RelicData>
+    internal class RelicDataPipeline : IDataPipeline<IRegister<RelicData>, RelicData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<RelicDataPipeline> logger;

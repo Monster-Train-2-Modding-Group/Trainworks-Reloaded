@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class GameObjectImportPipeline : IDataPipeline<IRegister<GameObject>, GameObject>
+    internal class GameObjectImportPipeline : IDataPipeline<IRegister<GameObject>, GameObject>
     {
         private readonly PluginAtlas atlas;
         private readonly IRegister<AssetBundle> assetBundleRegister;

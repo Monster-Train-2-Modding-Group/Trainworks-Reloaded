@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class RelicPoolDefinition(string key, RelicPool data, IConfiguration configuration)
+    internal class RelicPoolDefinition(string key, RelicPool data, IConfiguration configuration)
         : IDefinition<RelicPool>
     {
         public string Id { get; set; } = "";

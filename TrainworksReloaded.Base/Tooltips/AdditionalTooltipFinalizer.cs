@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class AdditionalTooltipFinalizer : IDataFinalizer
+    internal class AdditionalTooltipFinalizer : IDataFinalizer
     {
         private readonly IModLogger<AdditionalTooltipFinalizer> logger;
         private readonly ICache<IDefinition<AdditionalTooltipData>> cache;

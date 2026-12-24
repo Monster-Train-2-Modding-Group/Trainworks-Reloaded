@@ -17,7 +17,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Scenarios
 {
-    public class ScenarioDataFinalizer : IDataFinalizer
+    internal class ScenarioDataFinalizer : IDataFinalizer
     {
         private readonly IModLogger<ScenarioDataFinalizer> logger;
         private readonly ICache<IDefinition<ScenarioData>> cache;

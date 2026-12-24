@@ -8,7 +8,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Effect
 {
-    public class CardEffectFinalizer : IDataFinalizer
+    internal class CardEffectFinalizer : IDataFinalizer
     {
         private readonly IRegister<AdditionalTooltipData> tooltipRegister;
         private readonly IRegister<CardData> cardRegister;

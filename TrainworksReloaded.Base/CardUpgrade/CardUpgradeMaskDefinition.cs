@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.CardUpgrade
 {
-    public class CardUpgradeMaskDefinition(
+    internal class CardUpgradeMaskDefinition(
         string key,
         CardUpgradeMaskData data,
         IConfiguration configuration

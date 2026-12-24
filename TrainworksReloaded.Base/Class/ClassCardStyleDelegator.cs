@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Class
 {
-    public class ClassCardStyleDelegator
+    internal class ClassCardStyleDelegator
     {
         internal readonly IDictionary<ClassCardStyle, IDictionary<CardType, Sprite>> ClassCardStyles = new Dictionary<ClassCardStyle, IDictionary<CardType, Sprite>>();
 

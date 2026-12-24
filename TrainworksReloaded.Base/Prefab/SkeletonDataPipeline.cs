@@ -12,7 +12,7 @@ using static TrainworksReloaded.Base.Extensions.ParseAssetFilePathExtensions;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class SkeletonDataPipeline : IDataPipeline<IRegister<SkeletonDataAsset>, SkeletonDataAsset>
+    internal class SkeletonDataPipeline : IDataPipeline<IRegister<SkeletonDataAsset>, SkeletonDataAsset>
     {
         private readonly PluginAtlas atlas;
         private readonly IRegister<AssetBundle> assetBundleRegister;

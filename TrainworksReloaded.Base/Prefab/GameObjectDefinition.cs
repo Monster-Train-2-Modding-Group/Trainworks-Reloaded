@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class GameObjectDefinition(string key, GameObject data, IConfiguration configuration)
+    internal class GameObjectDefinition(string key, GameObject data, IConfiguration configuration)
         : IDefinition<GameObject>
     {
         public string Key { get; set; } = key;

@@ -9,7 +9,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Trigger
 {
-    public class CardTriggerEffectPipeline
+    internal class CardTriggerEffectPipeline
         : IDataPipeline<IRegister<CardTriggerEffectData>, CardTriggerEffectData>
     {
         private readonly PluginAtlas atlas;

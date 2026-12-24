@@ -6,7 +6,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Localization
 {
-    public class LocalizationTermPipeline : IDataPipeline<IRegister<LocalizationTerm>, LocalizationTerm>
+    internal class LocalizationTermPipeline : IDataPipeline<IRegister<LocalizationTerm>, LocalizationTerm>
     {
         private readonly PluginAtlas atlas;
 

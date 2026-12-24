@@ -2,6 +2,9 @@
 
 namespace TrainworksReloaded.Core.Extensions
 {
+    /// <summary>
+    /// Utilities for parsing values from ConfigurationSection objects.
+    /// </summary>
     public static class ParseExtensions
     {
         public static string? ParseString(this IConfigurationSection section)

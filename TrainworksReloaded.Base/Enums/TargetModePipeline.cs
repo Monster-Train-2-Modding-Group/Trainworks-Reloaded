@@ -11,7 +11,7 @@ using static TargetHelper;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class TargetModePipeline : IDataPipeline<IRegister<TargetMode>, TargetMode>
+    internal class TargetModePipeline : IDataPipeline<IRegister<TargetMode>, TargetMode>
     {
         private readonly PluginAtlas atlas;
 

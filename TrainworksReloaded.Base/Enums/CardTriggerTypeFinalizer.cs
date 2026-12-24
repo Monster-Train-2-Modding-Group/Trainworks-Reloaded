@@ -7,7 +7,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class CardTriggerTypeFinalizer : IDataFinalizer
+    internal class CardTriggerTypeFinalizer : IDataFinalizer
     {
         private readonly Lazy<SaveManager> SaveManager;
         private readonly GameDataClient client;

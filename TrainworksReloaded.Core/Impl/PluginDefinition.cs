@@ -6,9 +6,18 @@ namespace TrainworksReloaded.Core.Impl
 {
     public class PluginDefinition
     {
-        public IConfiguration Configuration { get; set; }
+        /// <summary>
+        /// Configuration object associated with the Plugin.
+        /// </summary>
+        public IConfiguration Configuration { get; internal set; }
+        /// <summary>
+        /// Asset Directories associated with the plugin.
+        /// </summary>
         public List<string> AssetDirectories { get; } = [];
-        public Assembly? Assembly { get; set; }
+        /// <summary>
+        /// The Assembly associated with the Plugin.
+        /// </summary>
+        public Assembly? Assembly { get; internal set; }
 
         public PluginDefinition(IConfiguration configuration)
         {

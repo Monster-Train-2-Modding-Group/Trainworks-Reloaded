@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class TooltipDesignTypeFinalizer : IDataFinalizer
+    internal class TooltipDesignTypeFinalizer : IDataFinalizer
     {
         private readonly IModLogger<TooltipDesignTypeFinalizer> logger;
         private readonly IRegister<Sprite> spriteRegister;

@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Sound
 {
-    public class AudioClipPipeline : IDataPipeline<IRegister<AudioClip>, AudioClip>
+    internal class AudioClipPipeline : IDataPipeline<IRegister<AudioClip>, AudioClip>
     {
         private readonly PluginAtlas atlas;
         private readonly IRegister<AssetBundle> assetBundleRegister;

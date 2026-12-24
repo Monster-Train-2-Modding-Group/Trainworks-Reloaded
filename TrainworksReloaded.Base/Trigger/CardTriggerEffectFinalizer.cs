@@ -9,7 +9,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Trigger
 {
-    public class CardTriggerEffectFinalizer : IDataFinalizer
+    internal class CardTriggerEffectFinalizer : IDataFinalizer
     {
         private readonly IModLogger<CardTriggerEffectFinalizer> logger;
         private readonly IRegister<CardEffectData> effectRegister;

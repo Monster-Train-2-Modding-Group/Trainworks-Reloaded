@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.StatusEffects
 {
-    public class StatusEffectDataDefinition(string key, StatusEffectData data, IConfiguration configuration)
+    internal class StatusEffectDataDefinition(string key, StatusEffectData data, IConfiguration configuration)
         : IDefinition<StatusEffectData>
     {
         public string Key { get; set; } = key;

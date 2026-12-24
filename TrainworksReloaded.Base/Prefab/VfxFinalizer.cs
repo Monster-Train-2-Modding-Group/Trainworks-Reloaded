@@ -5,7 +5,7 @@ using UnityEngine.AddressableAssets;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class VfxFinalizer : IDataFinalizer
+    internal class VfxFinalizer : IDataFinalizer
     {
         private readonly ICache<IDefinition<VfxAtLoc>> cache;
         private readonly IRegister<AssetReferenceGameObject> assetReferenceRegister;

@@ -10,7 +10,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.StatusEffects
 {
-    public class StatusEffectDataPipeline : IDataPipeline<IRegister<StatusEffectData>, StatusEffectData>
+    internal class StatusEffectDataPipeline : IDataPipeline<IRegister<StatusEffectData>, StatusEffectData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<StatusEffectDataPipeline> logger;

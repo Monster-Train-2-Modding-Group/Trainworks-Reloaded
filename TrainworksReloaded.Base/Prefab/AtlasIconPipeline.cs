@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class AtlasIconPipeline : IDataPipeline<IRegister<Texture2D>, Texture2D>
+    internal class AtlasIconPipeline : IDataPipeline<IRegister<Texture2D>, Texture2D>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<AtlasIconPipeline> logger;

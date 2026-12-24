@@ -8,7 +8,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Card
 {
-    public class CardPoolFinalizer : IDataFinalizer
+    internal class CardPoolFinalizer : IDataFinalizer
     {
         private readonly IModLogger<CardPoolFinalizer> logger;
         private readonly ICache<IDefinition<CardPool>> cache;

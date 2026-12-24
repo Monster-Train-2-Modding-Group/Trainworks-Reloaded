@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Class
 {
-    public class ClassCardStyleFinalizer : IDataFinalizer
+    internal class ClassCardStyleFinalizer : IDataFinalizer
     {
         private readonly IModLogger<ClassCardStyleFinalizer> logger;
         private readonly ICache<IDefinition<ClassCardStyle>> cache;

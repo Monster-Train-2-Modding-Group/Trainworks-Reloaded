@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Subtype
 {
-    public class SubtypeDefinition(
+    internal class SubtypeDefinition(
         string key,
         SubtypeData data,
         IConfiguration configuration

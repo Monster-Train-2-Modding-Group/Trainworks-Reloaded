@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Events
 {
-    public class StoryEventPipeline : IDataPipeline<IRegister<StoryEventData>, StoryEventData>
+    internal class StoryEventPipeline : IDataPipeline<IRegister<StoryEventData>, StoryEventData>
     {
         private readonly PluginAtlas atlas;
         private readonly IGuidProvider guidProvider;

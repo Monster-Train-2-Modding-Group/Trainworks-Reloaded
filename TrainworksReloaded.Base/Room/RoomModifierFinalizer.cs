@@ -9,7 +9,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Room
 {
-    public class RoomModifierFinalizer : IDataFinalizer
+    internal class RoomModifierFinalizer : IDataFinalizer
     {
         private readonly IModLogger<RoomModifierFinalizer> logger;
         private readonly ICache<IDefinition<RoomModifierData>> cache;

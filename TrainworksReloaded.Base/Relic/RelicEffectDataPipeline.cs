@@ -11,7 +11,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class RelicEffectDataPipeline : IDataPipeline<IRegister<RelicEffectData>, RelicEffectData>
+    internal class RelicEffectDataPipeline : IDataPipeline<IRegister<RelicEffectData>, RelicEffectData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<RelicEffectDataPipeline> logger;

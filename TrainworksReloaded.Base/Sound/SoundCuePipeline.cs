@@ -9,7 +9,7 @@ using static ShinyShoe.Audio.CoreSoundEffectData;
 
 namespace TrainworksReloaded.Base.Sound
 {
-    public class SoundCuePipeline : IDataPipeline<IRegister<SoundCueDefinition>, SoundCueDefinition>
+    internal class SoundCuePipeline : IDataPipeline<IRegister<SoundCueDefinition>, SoundCueDefinition>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<SoundCuePipeline> logger;

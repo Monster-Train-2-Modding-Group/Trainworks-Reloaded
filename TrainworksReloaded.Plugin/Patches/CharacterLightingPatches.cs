@@ -9,7 +9,7 @@ namespace TrainworksReloaded.Plugin.Patches
     /// Under the default culling layer 10, the light is set to an intensity of 0.45 making the characters
     /// look way darker than the original images.
     /// </summary>
-    static class FixLighting
+    internal static class FixLighting
     {
         public static void SetupCullingLayer(GameObject envFx, Camera camera)
         {
@@ -42,7 +42,7 @@ namespace TrainworksReloaded.Plugin.Patches
     }
 
     [HarmonyPatch(typeof(ChampionUpgradeScreen), "Initialize")]
-    class ChampionUpgradeScreenLightingPatch
+    internal class ChampionUpgradeScreenLightingPatch
     {
         public static void Postfix(GameObject ___sceneRoot)
         {
@@ -53,7 +53,7 @@ namespace TrainworksReloaded.Plugin.Patches
     }
 
     [HarmonyPatch(typeof(GameScreen), "Initialize")]
-    class GameScreenLightingPatch
+    internal class GameScreenLightingPatch
     {
         public static void Postfix()
         {

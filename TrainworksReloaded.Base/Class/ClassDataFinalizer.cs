@@ -12,7 +12,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Class
 {
-    public class ClassDataFinalizer : IDataFinalizer
+    internal class ClassDataFinalizer : IDataFinalizer
     {
         private readonly IModLogger<ClassDataFinalizer> logger;
         private readonly ICache<IDefinition<ClassData>> cache;

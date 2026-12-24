@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class RelicEffectDataDefinition(string key, RelicEffectData data, IConfiguration configuration)
+    internal class RelicEffectDataDefinition(string key, RelicEffectData data, IConfiguration configuration)
         : IDefinition<RelicEffectData>
     {
         public string Key { get; set; } = key;

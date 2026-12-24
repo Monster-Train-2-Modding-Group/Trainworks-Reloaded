@@ -16,6 +16,7 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="BepInEx.Core" Version="5.4.21" />
     <InternalsVisibleTo Include="TrainworksReloaded.Plugin" />
+    <InternalsVisibleTo Include="TrainworksReloaded.Test" />
   </ItemGroup>
 
 </Project>

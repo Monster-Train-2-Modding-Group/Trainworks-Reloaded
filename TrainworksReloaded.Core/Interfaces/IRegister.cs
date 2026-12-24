@@ -4,7 +4,7 @@ using TrainworksReloaded.Core.Enum;
 namespace TrainworksReloaded.Core.Interfaces
 {
     /// <summary>
-    /// A register is a Service for Looking up by either name or id certain game resources
+    /// A Register is a Service for looking up by either name or id certain game resources
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public interface IRegister<T> : IRegisterableDictionary<T>
@@ -17,8 +17,23 @@ namespace TrainworksReloaded.Core.Interfaces
         public List<string> GetAllIdentifiers(RegisterIdentifierType identifierType);
 
         /// <summary>
-        /// attempts to get a stored lookup item by identifier
+        /// Attempts to get a stored lookup item by identifier
         /// </summary>
+        /// <remarks>
+        /// DO NOT attempt to Harmony patch this method in any class that implements it.
+        /// Lookup behavior should not be altered by downstream mods. If you have a use case
+        /// that needs support—or believe you found a bug—open an issue in the
+        /// Trainworks-Reloaded repository.
+        /// <para>
+        /// For post-initialization adjustments using the public API, use
+        /// <c>Roundhouse.WhenReady</c> (see <see cref="Roundhouse"/>).
+        /// </para>
+        /// <para>
+        /// When looking up identifiers by <c>RegisterIdentifierType.ReadableID</c> 
+        /// use StringExtensions functions to form the fully qualified ID
+        /// i.e <c>MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.[TYPE], "MyItemsId")</c>
+        /// </para>
+        /// </remarks>
         /// <param name="identifier">The identifier of the item to lookup</param>
         /// <param name="identifierType">The type of identifier to lookup</param>
         /// <param name="lookup">The item if found</param>

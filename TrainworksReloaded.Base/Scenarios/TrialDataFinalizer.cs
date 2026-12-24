@@ -6,7 +6,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Scenarios
 {
-    public class TrialDataFinalizer : IDataFinalizer
+    internal class TrialDataFinalizer : IDataFinalizer
     {
         private readonly IModLogger<TrialDataFinalizer> logger;
         private readonly ICache<IDefinition<TrialData>> cache;

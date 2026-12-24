@@ -12,7 +12,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Card
 {
-    public class CardDataPipeline : IDataPipeline<IRegister<CardData>, CardData>
+    internal class CardDataPipeline : IDataPipeline<IRegister<CardData>, CardData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<CardDataPipeline> logger;

@@ -7,10 +7,10 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Core.Impl
 {
-    public class LazyBuilder : ILazyBuilder
+    internal class LazyBuilder : ILazyBuilder
     {
-        public Dictionary<String, List<Action<IConfigurationBuilder>>> configActions = [];
-        public List<Action<Container>> containerActions = [];
+        internal Dictionary<String, List<Action<IConfigurationBuilder>>> configActions = [];
+        internal List<Action<Container>> containerActions = [];
         private ManualLogSource logger = Logger.CreateLogSource("LazyBuilder");
 
         public void Configure(string pluginId, Action<IConfigurationBuilder> action)

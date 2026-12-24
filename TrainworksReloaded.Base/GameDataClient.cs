@@ -16,6 +16,9 @@ namespace TrainworksReloaded.Base
         }
     }
 
+    /// <summary>
+    /// Client that registers what providers are currently active.
+    /// </summary>
     public class GameDataClient : Dictionary<Type, ProviderDetails>, IClient
     {
         public void NewProviderAvailable(IProvider newProvider)

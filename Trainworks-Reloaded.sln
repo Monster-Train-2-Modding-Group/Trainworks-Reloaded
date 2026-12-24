@@ -4,7 +4,9 @@ VisualStudioVersion = 18.4.11620.152
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{1A2204AF-0342-4C29-9E34-81A7B205B175}"
 	ProjectSection(SolutionItems) = preProject
+		DESCRIPTION.md = DESCRIPTION.md
 		nuget.config = nuget.config
+		README.md = README.md
 		thunderstore.toml = thunderstore.toml
 	EndProjectSection
 EndProject

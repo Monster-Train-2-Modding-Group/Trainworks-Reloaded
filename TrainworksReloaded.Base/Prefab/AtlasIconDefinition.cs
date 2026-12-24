@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class AtlasIconDefinition(string key, Texture2D data, IConfiguration configuration)
+    internal class AtlasIconDefinition(string key, Texture2D data, IConfiguration configuration)
         : IDefinition<Texture2D>
     {
         public string Key { get; set; } = key;

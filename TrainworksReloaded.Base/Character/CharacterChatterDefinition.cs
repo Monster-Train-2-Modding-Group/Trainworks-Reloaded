@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Character
 {
-    public class CharacterChatterDefinition(
+    internal class CharacterChatterDefinition(
         string key,
         CharacterChatterData data,
         IConfiguration configuration

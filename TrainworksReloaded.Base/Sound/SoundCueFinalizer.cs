@@ -8,7 +8,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Sound
 {
-    public class SoundCueFinalizer : IDataFinalizer
+    internal class SoundCueFinalizer : IDataFinalizer
     {
         private readonly IRegister<AudioClip> audioClipRegister;
         private readonly IModLogger<SoundCueFinalizer> logger;

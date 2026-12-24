@@ -9,7 +9,7 @@ namespace TrainworksReloaded.Plugin.Patches
     // Patch blocks calling this function as its not going to be defined for Animated Sprites
     // This is mainly geared for FunGuy support which won't exist and will always reset the model.
     [HarmonyPatch(typeof(CharacterUI), "SetDesiredModelIndex")]
-    public class CharacterUIDesiredModelPatch
+    internal class CharacterUIDesiredModelPatch
     {
         
         public static bool Prefix(CharacterUI __instance)

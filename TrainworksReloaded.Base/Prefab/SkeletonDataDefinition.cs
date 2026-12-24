@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class SkeletonDataDefinition(string key, SkeletonDataAsset data, IConfiguration configuration) : IDefinition<SkeletonDataAsset>
+    internal class SkeletonDataDefinition(string key, SkeletonDataAsset data, IConfiguration configuration) : IDefinition<SkeletonDataAsset>
     {
         public string Key { get; set; } = key;
         public SkeletonDataAsset Data { get; set; } = data;

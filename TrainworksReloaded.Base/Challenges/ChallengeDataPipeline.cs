@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Challenges
 {
-    public class ChallengeDataPipeline : IDataPipeline<IRegister<SpChallengeData>, SpChallengeData>
+    internal class ChallengeDataPipeline : IDataPipeline<IRegister<SpChallengeData>, SpChallengeData>
     {
         private readonly PluginAtlas atlas;
         private readonly IModLogger<ChallengeDataPipeline> logger;

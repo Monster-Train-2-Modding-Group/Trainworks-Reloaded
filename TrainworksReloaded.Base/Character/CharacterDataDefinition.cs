@@ -4,7 +4,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Character
 {
-    public class CharacterDataDefinition(
+    internal class CharacterDataDefinition(
         string key,
         CharacterData data,
         CharacterData copyData,

@@ -13,7 +13,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Challenges
 {
-    public class ChallengeDataFinalizer : IDataFinalizer
+    internal class ChallengeDataFinalizer : IDataFinalizer
     {
         private readonly IModLogger<ChallengeDataFinalizer> logger;
         private readonly ICache<IDefinition<SpChallengeData>> cache;

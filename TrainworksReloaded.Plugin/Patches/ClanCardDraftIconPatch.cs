@@ -6,9 +6,11 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Plugin.Patches
 {
-    // Patch that Overrides the OverrideDraftIcon.
-    // Replaces the Sprite parameters if the clan has a cardDraftIcon defined.
-    // This can't be injected at mod startup time as this class is not loaded at the time.
+    /// <summary>
+    /// Patch that Overrides the OverrideDraftIcon.
+    /// Replaces the Sprite parameters if the clan has a cardDraftIcon defined.
+    /// This can't be injected at mod startup time as this class is not loaded at the time.
+    /// </summary>
     [HarmonyPatch(typeof(RewardItemUI), "TryOverrideDraftIcon")]
     internal class ClanCardDraftIconPatch
     {

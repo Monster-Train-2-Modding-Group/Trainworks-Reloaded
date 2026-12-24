@@ -3,7 +3,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Enums
 {
-    public class CharacterTriggerTypeDefinition(
+    internal class CharacterTriggerTypeDefinition(
         string key,
         CharacterTriggerData.Trigger data,
         IConfiguration configuration

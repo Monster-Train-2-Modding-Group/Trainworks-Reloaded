@@ -4,6 +4,9 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Core.Impl
 {
+    /// <summary>
+    /// Utility class that generates a GUID based on a string.
+    /// </summary>
     public class DeterministicGuidGenerator : IGuidProvider
     {
         private static readonly SHA256CryptoServiceProvider provider = new();
