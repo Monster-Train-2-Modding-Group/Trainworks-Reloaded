@@ -66,12 +66,24 @@
 - **NEVER Harmony-patch `TooltipGenerator` or `CardTooltipHelper` methods:** There is no valid use case for this, as tooltips are automatically generated from `GameData`.
   1. For custom `CardEffectBase` and `RelicEffectBase` subclasses, override `CardEffectBase.CreateAdditionalTooltips` or `RelicEffectBase.CreateAdditionalDynamicTooltips` to hook into the tooltip system.
   2. For base-game `CardEffectData`, `RoomModifierData`, and `RelicEffectData` definitions, attach `AdditionalTooltipData` directly in the JSON schema.
+
+### Relic Behavior (Anti-Pattern)
+- **DO NOT** create empty marker `RelicEffectBase` subclasses and poll `SaveManager.GetAllRelics()` inside Harmony patches.
+- Implement the appropriate `IRelicEffect` subinterface (e.g., `ITurnPhaseStartOfPlayerTurnAfterDrawRelicEffect`, `ICardPlayedRelicEffect`, `ICharacterActionRelicEffect`) and wire it up in JSON so triggers, tooltips, and disabled states work natively.
+- Checking for a relic directly in a Harmony patch is a last resort reserved only for mechanics with no `IRelicEffect` hook (e.g., altering draft pools across clans).
   
 ### Keyword & Class Discovery
 - **NEVER guess internal trait, status, or trigger names** (e.g., searching for `"offering"` instead of `CardTraitTreasure`) or Harmony-patch Trainworks finalizers (`CardDataFinalizer.FinalizeData`) to steal templates at runtime.
 - **You can map keywords to classes using the dumped data first:**
   1. Check the **`MonsterTrain2GameData`** repository for vanilla cards/units that already use the mechanic.
   2. Enable Trainworks Reloaded's BepInEx configuration option "section: Tools option: Generate CSVs" to dump **`I2.Loc` localization entries** when you need to resolve a display keyword or localized string back to its internal key and associated class.
+
+### Per-Unit & Per-Battle State (Anti-Pattern)
+- **DO NOT** store mutable per-unit or per-battle state in static C# `Dictionary<CharacterState, ...>` or `HashSet<CharacterState>` caches. `CharacterState` isolates `actual`, `preview`, and `temporary` state via internal `StateInformation` records; static caches keyed by `CharacterState` bypass that isolation and easily desync during combat previews—or during Save & Quit / **Undo Turn** action replay if the cache isn't reset at battle start or is mutated outside deterministic replayed actions.
+- **Use native state storage instead:**
+  1. **Per-unit counters/flags (≤ 9999):** Use a hidden `StatusEffectData` (`StatusEffectState`)—`StateInformation` automatically deep-copies status effects for previews.
+  2. **Global per-battle/per-turn counters:** Use a `TrackedValueType` handler (via `Conductor`), which handles preview state and resets automatically.
+  3. **Per-card modifiers/state:** Use `CardTraitState` or `CardStateModifiers`.
 
 ### Scope & Separation of Concerns (Anti-Pattern)
 - **DO NOT bundle unrelated base-game fixes, UI patches, or QoL tweaks** (e.g., patching the Logbook UI to display modded clans) inside a content mod such as a clan, card, or relic mod.
@@ -95,6 +107,7 @@
 - **A clean compile is not proof a mod works.** After running the game to test a change, ask the user to provide `BepInEx/LogOutput.log` and `C:\Users\[USERNAME]\AppData\LocalLow\Shiny Shoe\MonsterTrain2\logfile.log` (or read them directly if available) and check both for errors, warnings, exceptions, and repeated assertion failures before considering the task complete.
 - **Watch for silent log spam:** *Monster Train 2* often logs silently when assertions fail without crashing or showing an in-game error. Any repeating message inside combat or per-frame code must be fixed immediately—unchecked loops can produce multi-gigabyte log files.
 - **Do not silence warnings or swallow exceptions** with empty `try/catch` blocks to make logs look clean. Fix the underlying issue (typically an unregistered `GameData` object, bad ID, accessing a manager that is only non-null during battle such as `CombatManager`, or an unsupported Harmony patch).
+- **Remove temporary diagnostic patches and validation hooks** once testing is complete. Do not ship Harmony patches whose only purpose is logging startup checks or asserting localization/registration state.
 
 ## Publishing, Contact Info, and Open Source
 - **Include reachable contact information before publishing:** Ensure the project's `README.md` (and `thunderstore.toml` `websiteUrl` / metadata, if applicable) includes a way for users and framework maintainers to reach the author—such as a Discord handle, GitHub repository URL, or issue tracker link.
