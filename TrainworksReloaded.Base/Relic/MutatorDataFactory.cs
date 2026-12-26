@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class MutatorDataFactory : IFactory<RelicData>
+    internal class MutatorDataFactory : IFactory<RelicData>
     {
         public string FactoryKey => "mutator";
 

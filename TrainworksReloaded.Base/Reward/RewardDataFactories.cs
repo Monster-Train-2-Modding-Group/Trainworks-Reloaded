@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Reward
 {
-    public class CardPoolRewardDataFactory : IFactory<RewardData>
+    internal class CardPoolRewardDataFactory : IFactory<RewardData>
     {
         public string FactoryKey => "card_pool";
 
@@ -16,7 +16,7 @@ namespace TrainworksReloaded.Base.Reward
         }
     }
 
-    public class CardRewardDataFactory : IFactory<RewardData>
+    internal class CardRewardDataFactory : IFactory<RewardData>
     {
         public string FactoryKey => "card";
 
@@ -26,7 +26,7 @@ namespace TrainworksReloaded.Base.Reward
         }
     }
 
-    public class DraftRewardDataFactory : IFactory<RewardData>
+    internal class DraftRewardDataFactory : IFactory<RewardData>
     {
         public string FactoryKey => "draft";
 
@@ -36,7 +36,7 @@ namespace TrainworksReloaded.Base.Reward
         }
     }
 
-    public class EnhancerRewardDataFactory : IFactory<RewardData>
+    internal class EnhancerRewardDataFactory : IFactory<RewardData>
     {
         public string FactoryKey => "enhancer";
 
@@ -46,7 +46,7 @@ namespace TrainworksReloaded.Base.Reward
         }
     }
 
-    public class GoldRewardDataFactory : IFactory<RewardData>
+    internal class GoldRewardDataFactory : IFactory<RewardData>
     {
         public string FactoryKey => "gold";
 
@@ -56,7 +56,7 @@ namespace TrainworksReloaded.Base.Reward
         }
     }
 
-    public class HealthRewardDataFactory : IFactory<RewardData>
+    internal class HealthRewardDataFactory : IFactory<RewardData>
     {
         public string FactoryKey => "health";
 
@@ -66,7 +66,7 @@ namespace TrainworksReloaded.Base.Reward
         }
     }
 
-    public class PurgeRewardDataFactory : IFactory<RewardData>
+    internal class PurgeRewardDataFactory : IFactory<RewardData>
     {
         public string FactoryKey => "purge";
 
@@ -76,7 +76,7 @@ namespace TrainworksReloaded.Base.Reward
         }
     }
 
-    public class RelicDraftRewardDataFactory : IFactory<RewardData>
+    internal class RelicDraftRewardDataFactory : IFactory<RewardData>
     {
         public string FactoryKey => "relic_draft";
 
@@ -86,7 +86,7 @@ namespace TrainworksReloaded.Base.Reward
         }
     }
 
-    public class RelicRewardDataFactory : IFactory<RewardData>
+    internal class RelicRewardDataFactory : IFactory<RewardData>
     {
         public string FactoryKey => "relic";
 

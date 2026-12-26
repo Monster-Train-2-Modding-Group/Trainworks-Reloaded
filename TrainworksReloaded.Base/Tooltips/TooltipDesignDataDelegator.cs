@@ -4,7 +4,7 @@ using System.Text;
 
 namespace TrainworksReloaded.Base.Tooltips
 {
-    public class TooltipDesignDataDelegator
+    internal class TooltipDesignDataDelegator
     {
         internal Dictionary<TooltipDesigner.TooltipDesignType, TooltipDesigner.TooltipDesignData> tooltipDesigns = [];
 

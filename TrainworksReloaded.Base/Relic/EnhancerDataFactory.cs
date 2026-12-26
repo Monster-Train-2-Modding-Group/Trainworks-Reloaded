@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class EnhancerDataFactory : IFactory<RelicData>
+    internal class EnhancerDataFactory : IFactory<RelicData>
     {
         public string FactoryKey => "enhancer";
 

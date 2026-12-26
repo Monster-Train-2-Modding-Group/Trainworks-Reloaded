@@ -2,7 +2,7 @@
 
 namespace TrainworksReloaded.Base.Localization
 {
-    public class LanguageSource
+    internal class LanguageSource
     {
         private readonly string language;
         private readonly Dictionary<string, string>[] translationSources;

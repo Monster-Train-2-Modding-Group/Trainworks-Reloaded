@@ -16,7 +16,7 @@ namespace TrainworksReloaded.Base.Map
         public string BucketKey { get; set; } = "";
     }
 
-    public class MapNodeDelegator
+    internal class MapNodeDelegator
     {
         public Dictionary<MapNodeKey, List<MapNodeData>> MapBucketToData = [];
     }

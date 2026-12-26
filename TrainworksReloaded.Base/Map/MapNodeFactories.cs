@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Map
 {
-    public class RewardNodeDataFactory : IFactory<MapNodeData>
+    internal class RewardNodeDataFactory : IFactory<MapNodeData>
     {
         public string FactoryKey => "reward";
 

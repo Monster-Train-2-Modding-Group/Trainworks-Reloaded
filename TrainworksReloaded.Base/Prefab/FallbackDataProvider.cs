@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class FallbackDataProvider
+    internal class FallbackDataProvider
     {
         private readonly Lazy<SaveManager> SaveManager;
 

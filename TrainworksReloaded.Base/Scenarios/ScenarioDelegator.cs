@@ -2,7 +2,7 @@
 
 namespace TrainworksReloaded.Base.Scenarios
 {
-    public class ScenarioDelegator
+    internal class ScenarioDelegator
     {
         public struct ScenarioEntry
         {

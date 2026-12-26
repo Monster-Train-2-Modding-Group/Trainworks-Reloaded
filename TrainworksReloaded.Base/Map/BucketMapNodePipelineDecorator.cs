@@ -6,7 +6,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Map
 {
-    public class BucketMapNodePipelineDecorator : IDataPipeline<IRegister<MapNodeData>, MapNodeData>
+    internal class BucketMapNodePipelineDecorator : IDataPipeline<IRegister<MapNodeData>, MapNodeData>
     {
         private readonly IDataPipeline<IRegister<MapNodeData>, MapNodeData> decoratee;
         private readonly MapNodeDelegator delegator;

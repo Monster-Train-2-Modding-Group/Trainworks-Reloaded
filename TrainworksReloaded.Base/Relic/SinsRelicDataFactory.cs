@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class SinsDataFactory : IFactory<RelicData>
+    internal class SinsDataFactory : IFactory<RelicData>
     {
         public string FactoryKey => "sin";
 

@@ -11,7 +11,7 @@ namespace TrainworksReloaded.Base.Localization
     /// Note that this Registry does not store localizations, when localizations are registered they are immediately passed
     /// to I2.Loc and are not stored here to save memory.
     /// </summary>
-    public class CustomLocalizationTermRegistry : Dictionary<string, LocalizationTerm>, IRegister<LocalizationTerm>
+    internal class CustomLocalizationTermRegistry : Dictionary<string, LocalizationTerm>, IRegister<LocalizationTerm>
     {
         private readonly IModLogger<CustomLocalizationTermRegistry> logger;
         private readonly LanguageSourceData source0;

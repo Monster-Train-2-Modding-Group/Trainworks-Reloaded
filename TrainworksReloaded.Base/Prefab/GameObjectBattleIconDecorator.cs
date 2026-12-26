@@ -11,7 +11,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class GameObjectBattleIconDecorator : IDataPipeline<IRegister<GameObject>, GameObject>
+    internal class GameObjectBattleIconDecorator : IDataPipeline<IRegister<GameObject>, GameObject>
     {
         private readonly IModLogger<GameObjectBattleIconDecorator> logger;
         private readonly IDataPipeline<IRegister<GameObject>, GameObject> decoratee;

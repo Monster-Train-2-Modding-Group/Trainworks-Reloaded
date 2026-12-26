@@ -8,7 +8,7 @@ using static RotaryHeart.Lib.DataBaseExample;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class CardSpriteFrameDriver : MonoBehaviour
+    internal class CardSpriteFrameDriver : MonoBehaviour
     {
         public Image? TargetImage;
         public Sprite[]? Frames;

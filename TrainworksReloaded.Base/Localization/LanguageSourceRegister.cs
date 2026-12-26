@@ -9,7 +9,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Localization
 {
-    public class LanguageSourceRegister : Dictionary<string, LanguageSource>, IRegister<LanguageSource>
+    internal class LanguageSourceRegister : Dictionary<string, LanguageSource>, IRegister<LanguageSource>
     {
         private readonly IModLogger<LanguageSourceRegister> logger;
 

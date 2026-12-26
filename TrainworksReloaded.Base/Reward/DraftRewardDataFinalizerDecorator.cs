@@ -11,7 +11,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Reward
 {
-    public class DraftRewardDataFinalizerDecorator : IDataFinalizer
+    internal class DraftRewardDataFinalizerDecorator : IDataFinalizer
     {
         private readonly IModLogger<DraftRewardDataFinalizerDecorator> logger;
         private readonly ICache<IDefinition<RewardData>> cache;

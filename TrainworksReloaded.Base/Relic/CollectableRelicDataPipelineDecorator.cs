@@ -8,7 +8,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class CollectableRelicDataPipelineDecorator : IDataPipeline<IRegister<RelicData>, RelicData>
+    internal class CollectableRelicDataPipelineDecorator : IDataPipeline<IRegister<RelicData>, RelicData>
     {
         private readonly IModLogger<CollectableRelicDataPipelineDecorator> logger;
         private readonly IDataPipeline<IRegister<RelicData>, RelicData> decoratee;

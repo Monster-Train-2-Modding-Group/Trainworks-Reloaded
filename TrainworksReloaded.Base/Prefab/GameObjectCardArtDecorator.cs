@@ -17,7 +17,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class GameObjectCardArtDecorator : IDataPipeline<IRegister<GameObject>, GameObject>
+    internal class GameObjectCardArtDecorator : IDataPipeline<IRegister<GameObject>, GameObject>
     {
         private readonly IDataPipeline<IRegister<GameObject>, GameObject> decoratee;
         private readonly IRegister<Texture2D> textureRegister;

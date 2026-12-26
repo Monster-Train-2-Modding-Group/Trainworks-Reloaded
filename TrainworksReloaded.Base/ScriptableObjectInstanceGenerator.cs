@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base
 {
-    public class ScriptableObjectInstanceGenerator<T> : IInstanceGenerator<T>
+    internal class ScriptableObjectInstanceGenerator<T> : IInstanceGenerator<T>
         where T : ScriptableObject, new()
     {
         public T CreateInstance()

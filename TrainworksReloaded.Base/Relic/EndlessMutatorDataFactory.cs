@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class EndlessMutatorDataFactory : IFactory<RelicData>
+    internal class EndlessMutatorDataFactory : IFactory<RelicData>
     {
         public string FactoryKey => "endless_mutator";
 

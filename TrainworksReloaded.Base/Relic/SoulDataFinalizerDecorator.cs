@@ -12,7 +12,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Relic
 {
-    public class SoulDataFinalizerDecorator : IDataFinalizer
+    internal class SoulDataFinalizerDecorator : IDataFinalizer
     {
         private readonly IModLogger<SoulDataFinalizerDecorator> logger;
         private readonly ICache<IDefinition<RelicData>> cache;

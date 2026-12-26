@@ -7,7 +7,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Reward
 {
-    public class GrantableRewardDataFinalizerDecorator : IDataFinalizer
+    internal class GrantableRewardDataFinalizerDecorator : IDataFinalizer
     {
         private readonly IModLogger<GrantableRewardDataFinalizerDecorator> logger;
         private readonly ICache<IDefinition<RewardData>> cache;

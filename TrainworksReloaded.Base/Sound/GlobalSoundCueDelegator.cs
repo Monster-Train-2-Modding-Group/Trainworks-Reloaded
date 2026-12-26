@@ -5,7 +5,7 @@ using static ShinyShoe.Audio.CoreSoundEffectData;
 
 namespace TrainworksReloaded.Base.Sound
 {
-    public class GlobalSoundCueDelegator
+    internal class GlobalSoundCueDelegator
     {
         internal List<SoundCueDefinition> GlobalSounds = [];
 

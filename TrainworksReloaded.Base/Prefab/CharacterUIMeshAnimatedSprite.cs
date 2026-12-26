@@ -10,7 +10,7 @@ using static SaveManager;
 namespace TrainworksReloaded.Base.Prefab
 {
     [Serializable]
-    public class SpriteAnimationClip : ScriptableObject
+    internal class SpriteAnimationClip : ScriptableObject
     {
         [SerializeField]
         public CharacterUI.Anim animType;
@@ -29,7 +29,7 @@ namespace TrainworksReloaded.Base.Prefab
     }
 
     [Serializable]
-    public class AnimatedSpriteModel : ScriptableObject
+    internal class AnimatedSpriteModel : ScriptableObject
     {
         [SerializeField]
         public int modelId;
@@ -54,7 +54,7 @@ namespace TrainworksReloaded.Base.Prefab
     }
 
     [Serializable]
-    public class AnimatedSpriteContainer : ScriptableObject
+    internal class AnimatedSpriteContainer : ScriptableObject
     {
         [SerializeField]
         private readonly List<AnimatedSpriteModel> models = [];
@@ -94,7 +94,7 @@ namespace TrainworksReloaded.Base.Prefab
 
     [RequireComponent(typeof(MeshRenderer))]
     [RequireComponent(typeof(MeshFilter))]
-    public class CharacterUIMeshAnimatedSprite : CharacterUIMeshBase
+    internal class CharacterUIMeshAnimatedSprite : CharacterUIMeshBase
     {
         // Shader property IDs corresponding to CharacterShader2.0 Graph
         private static readonly int _matPropIdMainTex = Shader.PropertyToID("_MainTex");

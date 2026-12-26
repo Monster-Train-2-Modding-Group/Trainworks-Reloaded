@@ -6,7 +6,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Localization
 {
-    public class ReplacementStringRegistry
+    internal class ReplacementStringRegistry
          : Dictionary<string, ReplacementStringData>,
              IRegister<ReplacementStringData>
     {

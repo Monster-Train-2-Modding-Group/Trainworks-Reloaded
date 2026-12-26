@@ -10,7 +10,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Reward
 {
-    public class EnhancerRewardDataFinalizerDecorator : IDataFinalizer
+    internal class EnhancerRewardDataFinalizerDecorator : IDataFinalizer
     {
         private readonly IModLogger<EnhancerRewardDataFinalizerDecorator> logger;
         private readonly ICache<IDefinition<RewardData>> cache;

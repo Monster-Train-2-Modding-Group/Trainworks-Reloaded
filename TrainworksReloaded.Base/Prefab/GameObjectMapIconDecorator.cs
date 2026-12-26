@@ -12,7 +12,7 @@ using static TrainworksReloaded.Base.Extensions.ParseReferenceExtensions;
 
 namespace TrainworksReloaded.Base.Prefab
 {
-    public class GameObjectMapIconDecorator : IDataPipeline<IRegister<GameObject>, GameObject>
+    internal class GameObjectMapIconDecorator : IDataPipeline<IRegister<GameObject>, GameObject>
     {
         private readonly IDataPipeline<IRegister<GameObject>, GameObject> decoratee;
         private readonly IRegister<Sprite> spriteRegister;

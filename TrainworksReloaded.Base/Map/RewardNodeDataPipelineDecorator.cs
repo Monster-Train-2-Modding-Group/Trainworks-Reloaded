@@ -8,7 +8,7 @@ using TrainworksReloaded.Core.Interfaces;
 
 namespace TrainworksReloaded.Base.Map
 {
-    public class RewardNodeDataPipelineDecorator
+    internal class RewardNodeDataPipelineDecorator
         : IDataPipeline<IRegister<MapNodeData>, MapNodeData>
     {
         private readonly IDataPipeline<IRegister<MapNodeData>, MapNodeData> decoratee;
