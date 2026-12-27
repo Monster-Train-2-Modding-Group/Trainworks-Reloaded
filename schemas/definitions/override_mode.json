@@ -6,7 +6,8 @@
       "type": "string",
       "enum": [
         "replace",
-        "append"
+        "append",
+        "clone"
       ]
     },
     {

@@ -20,7 +20,7 @@
           },
           "override": {
             "$ref": "../definitions/override_mode.json",
-            "description": "Whether this challenge overrides an existing challenge with the same ID (requires the Unity Asset Name)."
+            "description": "Whether this challenge overrides an existing challenge with the same ID (requires the Unity Asset Name). Challenges can not be cloned."
           },
           "names": {
             "$ref": "../definitions/parse_term.json"

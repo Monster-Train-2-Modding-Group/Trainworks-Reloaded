@@ -140,7 +140,7 @@
           },
           "override": {
             "$ref": "../definitions/override_mode.json",
-            "description": "Whether this class overrides an existing class with the same ID (requires the Unity Asset Name)."
+            "description": "Whether this class overrides an existing class with the same ID (requires the Unity Asset Name). Clans can not be cloned."
           },
           "random_draft_enhancer_pool": {
             "$ref": "../definitions/enhancer_pool.json",

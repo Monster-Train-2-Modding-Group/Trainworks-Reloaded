@@ -116,11 +116,6 @@
                               },
                               "description": "Set of description modifiers. These do things like show the (X Subtype) on artifacts that only affect a subset of cards in the deck."
                             },
-                            "deprioritize_in_ftue_drafts": {
-                              "type": "boolean",
-                              "description": "Whether this relic should be deprioritized in FTUE (first time user experience) drafts",
-                              "default": false
-                            },
                             "force_update_count_label": {
                               "type": "boolean",
                               "description": "Whether to force update the count label for this relic",
