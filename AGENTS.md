@@ -48,6 +48,9 @@
 - **Put special card modifiers in a `CardTrait`:**
   - *Example anti-pattern:* Harmony-patching `CardState.GetCost` to reduce a card's cost under certain conditions. Define a custom `CardTrait` subclass implementing that behavior instead.
   - **Prefer base-game `CardTrait` classes** (and do not Harmony-patch them) whenever one fits the use case. Only define a custom `CardTrait` subclass when no existing trait can handle it.
+- **DO NOT stack trigger upgrades on units:** Avoid repeatedly granting `CharacterTriggerData` via `CardEffectAddCardUpgradeToUnits` (or subclasses and similar upgrade effects), as duplicate triggers clutter the unit and cause UI tooltip spam.
+  - **If the granted trigger is one-off:** Mark the `CardUpgradeData` with `is_unique` so repeated applications do not duplicate the trigger, causing duplicate tooltips.
+  - **If the mechanic can stack or scale:** Implement it as a `StatusEffect` instead of a trigger upgrade. Status effects handle icons, stack counts, tooltips, and Undo/Save-Reload persistence natively.
   
 ### Character Behavior, Passive Auras, and Stat Modification (Anti-Pattern)
 - **DO NOT Harmony-patch gameplay methods or stat getters** (e.g., `CharacterState.GetAttackDamage`, `GetMaxHP`, `ApplyDamage`, `AddStatusEffect`, `RemoveStatusEffect`) to branch on a character's asset name or ID and inject behavior directly in C#.
