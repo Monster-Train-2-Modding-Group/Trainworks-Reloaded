@@ -6,7 +6,7 @@
   "properties": {
     "animation": {
       "$ref": "../definitions/anim.json",
-      "description": "Animation type. The Attack animation must not exceed 0.5s and Death animation must not excced 0.7s. (Framerate * number of frames)"
+      "description": "Animation type. The Attack animation must not exceed 0.5s and Death animation must not excced 0.7s. (Framerate * number of frames), otherwise the game will cut off your animation."
     },
     "frames": {
       "type": "array",
