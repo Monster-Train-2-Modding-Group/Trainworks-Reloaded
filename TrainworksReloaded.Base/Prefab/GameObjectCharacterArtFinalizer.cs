@@ -676,6 +676,12 @@ namespace TrainworksReloaded.Base.Prefab
                 quadDefaultTransform.gameObject.layer = layer;
             }
 
+            var disableSilhouette = configuration.GetSection("disable_silhouette").ParseBool() ?? false;
+            if (disableSilhouette)
+            {
+                characterUI!.GetSpriteRenderer().enabled = false;
+            }
+
             // Get transform adjustments from configuration
             var transformConfig = configuration.GetSection("transform");
 
