@@ -250,7 +250,7 @@ namespace TrainworksReloaded.Base.Prefab
             }
             else
             {
-                meshBounds = GetComponent<MeshFilter>().mesh.bounds;
+                meshBounds = GetComponent<MeshFilter>().sharedMesh.bounds;
             }
 
             _clipAgainstRoom ??= new CharacterClipAgainstRoom(transform, meshBounds);
