@@ -6,11 +6,13 @@ on:
       - main
     paths:
       - schemas/**
+      - .github/workflows/validate.yml
   pull_request:
     branches:
       - main
     paths:
       - schemas/**
+      - .github/workflows/validate.yml
 
 jobs:
   validate:
@@ -24,4 +26,6 @@ jobs:
       run: pip install check-jsonschema
 
     - name: Validate JSON Schema
-      run: check-jsonschema schemas/**/*.json --schemafile=http://json-schema.org/draft-07/schema#
+      run: | 
+        shopt -s globstar
+        check-jsonschema --force-filetype json5 schemas/**/*.json --schemafile=http://json-schema.org/draft-07/schema#
