@@ -20,7 +20,6 @@
     "class_spikes_flavor_text": {
       "$ref": "../definitions/parse_term.json",
       "description": "Text used when obtaining the Railspike."
-
     },
     "class_tome_reward": {
       "$ref": "../definitions/reward.json",
