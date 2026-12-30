@@ -1,0 +1,48 @@
+{
+  "$id": "https://raw.githubusercontent.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/refs/heads/main/schemas/definitions/class_event_config.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "event_titles": {
+      "$ref": "../definitions/parse_term.json",
+      "description": "Optional text to use for this clan's name during events. Set this to overwrite the name to a denomym. Used during the lazarus league lab event.",
+      "default": "The value of the clan `titles` field enclosed in <wonderous></wonderous>"
+    },
+    "class_spikes_reward": {
+      "$ref": "../definitions/reward.json",
+      "description": "CardRewardData for the ClassSpikes event (get a clan's railspike)"
+    },
+    "block_class_spikes_reward_if_clan_inactive": {
+      "type": "boolean",
+      "description": "Setting this to true blocks your clan if it is not part of the current run. Useful for Railspikes that are not useful when not playing as your clan.",
+      "default": false
+    },
+    "class_spikes_flavor_text": {
+      "$ref": "../definitions/parse_term.json",
+      "description": "Text used when obtaining the Railspike."
+
+    },
+    "class_tome_reward": {
+      "$ref": "../definitions/reward.json",
+      "description": "CardRewardData for the ClassTome event (get a clan's tome)"
+    },
+    "block_class_tome_reward_if_clan_inactive": {
+      "type": "boolean",
+      "description": "Setting this to true blocks your clan if it is not part of the current run. Useful for Tomes that are not useful when not playing as your clan.",
+      "default": false
+    },
+    "class_tome_flavor_text": {
+      "$ref": "../definitions/parse_term.json",
+      "description": "Text used when obtaining the Tome."
+    },
+    "class_potions_reward": {
+      "$ref": "../definitions/reward.json",
+      "description": "CardRewardData for the ClassPotions event (get a clan's consume spell card at random)"
+    },
+    "block_class_potions_reward_if_clan_inactive": {
+      "type": "boolean",
+      "description": "Setting this to true blocks your clan if it is not part of the current run..",
+      "default": false
+    }
+  }
+}

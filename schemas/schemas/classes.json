@@ -171,8 +171,11 @@
           },
           "event_titles": {
             "$ref": "../definitions/parse_term.json",
-            "description": "Optional text to use for this clan's name during events.",
-            "default": "The value of titles enclosed in <wonderous></wonderous>"
+            "description": "[DEPRECATED] Please set event_data/event_titles instead. Optional text to use for this clan's name during events."
+          },
+          "event_data": {
+            "$ref": "../definitions/class_event_config.json",
+            "description": "StoryEventData configuration specifying event rewards for the clan and integration in ClassSpikes, ClassTomes, ClassPotions, and LazarusLeagueLab."
           },
           "ui_color": {
             "$ref": "../definitions/color.json",
