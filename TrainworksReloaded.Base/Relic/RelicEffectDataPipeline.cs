@@ -136,10 +136,10 @@ namespace TrainworksReloaded.Base.Relic
             var useIntRange = config.GetSection("use_int_range").ParseBool() ?? false;
             AccessTools.Field(typeof(RelicEffectData), "paramUseIntRange").SetValue(data, useIntRange);
 
-            var minInt = config.GetDeprecatedSection("min_int", "param_min_int").ParseInt() ?? 0;
+            var minInt = config.GetSection("param_min_int").ParseInt() ?? 0;
             AccessTools.Field(typeof(RelicEffectData), "paramMinInt").SetValue(data, minInt);
 
-            var maxInt = config.GetDeprecatedSection("max_int", "param_max_int").ParseInt() ?? 0;
+            var maxInt = config.GetSection("param_max_int").ParseInt() ?? 0;
             AccessTools.Field(typeof(RelicEffectData), "paramMaxInt").SetValue(data, maxInt);
 
             // Handle string parameter
@@ -147,7 +147,7 @@ namespace TrainworksReloaded.Base.Relic
             AccessTools.Field(typeof(RelicEffectData), "paramString").SetValue(data, paramString);
 
             // Handle special character type
-            var specialCharacterType = config.GetDeprecatedSection("special_character_type", "param_special_character_type").ParseSpecialCharacterType() ?? SpecialCharacterType.None;
+            var specialCharacterType = config.GetSection("param_special_character_type").ParseSpecialCharacterType() ?? SpecialCharacterType.None;
             AccessTools.Field(typeof(RelicEffectData), "paramSpecialCharacterType").SetValue(data, specialCharacterType);
 
             // Handle boolean parameters
@@ -164,7 +164,7 @@ namespace TrainworksReloaded.Base.Relic
             AccessTools.Field(typeof(RelicEffectData), "paramBool4").SetValue(data, paramBool4);
 
             // Handle card type
-            var cardType = config.GetDeprecatedSection("card_type", "param_card_type").ParseCardType() ?? CardType.Spell;
+            var cardType = config.GetSection("param_card_type").ParseCardType() ?? CardType.Spell;
             AccessTools.Field(typeof(RelicEffectData), "paramCardType").SetValue(data, cardType);
 
 
@@ -192,11 +192,11 @@ namespace TrainworksReloaded.Base.Relic
             AccessTools.Field(typeof(RelicEffectData), "targetCardTraitParam").SetValue(data, targetCardTraitName ?? "");
 
             // Handle rarity ticket type
-            var rarityTicketType = config.GetDeprecatedSection("rarity_ticket_type", "param_rarity_ticket_type").ParseRarityTicketType() ?? RarityTicketType.None;
+            var rarityTicketType = config.GetSection("param_rarity_ticket_type").ParseRarityTicketType() ?? RarityTicketType.None;
             AccessTools.Field(typeof(RelicEffectData), "paramRarityTicketType").SetValue(data, rarityTicketType);
 
             // Handle card rarity type
-            var cardRarityType = config.GetDeprecatedSection("card_rarity_type", "param_card_rarity_type").ParseRarity() ?? CollectableRarity.Common;
+            var cardRarityType = config.GetSection("param_card_rarity_type").ParseRarity() ?? CollectableRarity.Common;
             AccessTools.Field(typeof(RelicEffectData), "paramCardRarityType").SetValue(data, cardRarityType);
 
             var rarityMultipliers = config.GetSection("param_rarity_multipliers").GetChildren().Select(x =>

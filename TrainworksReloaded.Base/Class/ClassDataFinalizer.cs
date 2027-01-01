@@ -160,7 +160,7 @@ namespace TrainworksReloaded.Base.Class
             }
 
             var sfxCue = data.GetClanSelectSfxCue() ?? "";
-            var soundCueReference = configuration.GetDeprecatedSection("sfx_cue", "clan_select_sfx_cue").ParseReference();
+            var soundCueReference = configuration.GetSection("clan_select_sfx_cue").ParseReference();
             if (soundCueReference != null && soundCueRegister.TryLookupName(
                     soundCueReference.ToId(key, TemplateConstants.SoundCueDefinition),
                     out var sound,
@@ -223,8 +223,8 @@ namespace TrainworksReloaded.Base.Class
             classAssetsDelegator.Add(data.name, characterDisplays);
 
             //handle starter card upgrade
-            var upgradeConfig = configuration.GetDeprecatedSection("starter_upgrade", "starter_card_upgrade");
-            var starterUpgradeReference = configuration.GetDeprecatedSection("starter_upgrade", "starter_card_upgrade").ParseReference();
+            var upgradeConfig = configuration.GetSection("starter_card_upgrade");
+            var starterUpgradeReference = configuration.GetSection("starter_card_upgrade").ParseReference();
             if (
                 starterUpgradeReference != null
                 && upgradeDataRegister.TryLookupName(
@@ -363,7 +363,7 @@ namespace TrainworksReloaded.Base.Class
                     championData.championPortrait = icon3;
                 }
 
-                var selectedCueReference = champion.GetDeprecatedSection("selected_cue", "selected_sfx_cue").ParseReference();
+                var selectedCueReference = champion.GetSection("selected_sfx_cue").ParseReference();
                 if (
                     selectedCueReference != null &&
                     soundCueRegister.TryLookupName(

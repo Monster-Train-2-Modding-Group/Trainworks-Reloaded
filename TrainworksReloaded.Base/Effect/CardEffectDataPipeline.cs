@@ -103,7 +103,7 @@ namespace TrainworksReloaded.Base.Effect
                 .Field(typeof(CardEffectData), "suppressPyreRoomFocus")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("supress_pyre_room_focus", "suppress_pyre_room_focus").ParseBool()
+                    configuration.GetSection("suppress_pyre_room_focus").ParseBool()
                         ?? suppressPyreRoomFocus
                 );
 
@@ -121,7 +121,7 @@ namespace TrainworksReloaded.Base.Effect
                 .Field(typeof(CardEffectData), "filterBasedOnMainSubClass")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("filter_based_on_main_subclass", "filter_based_on_main_sub_class").ParseBool()
+                    configuration.GetSection("filter_based_on_main_sub_class").ParseBool()
                         ?? filterBasedOnMainSubClass
                 );
 
@@ -130,7 +130,7 @@ namespace TrainworksReloaded.Base.Effect
                 .Field(typeof(CardEffectData), "copyModifiersFromSource")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("copy_modifiers", "copy_modifiers_from_source").ParseBool()
+                    configuration.GetSection("copy_modifiers_from_source").ParseBool()
                         ?? copyModifiersFromSource
                 );
 
@@ -139,7 +139,7 @@ namespace TrainworksReloaded.Base.Effect
                 .Field(typeof(CardEffectData), "ignoreTemporaryModifiersFromSource")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("ignore_temporary_modifiers", "ignore_temporary_modifiers_from_source").ParseBool()
+                    configuration.GetSection("ignore_temporary_modifiers_from_source").ParseBool()
                         ?? ignoreTemporaryModifiersFromSource
                 );
 
@@ -171,7 +171,7 @@ namespace TrainworksReloaded.Base.Effect
                 .Field(typeof(CardEffectData), "shouldCancelSubsequentEffectsIfTestFails")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("cancel_subsequent_effects_on_failure", "should_cancel_subsequent_effects_if_test_fails").ParseBool()
+                    configuration.GetSection("should_cancel_subsequent_effects_if_test_fails").ParseBool()
                         ?? shouldCancelSubsequentEffectsIfTestFails
                 );
 
@@ -180,7 +180,7 @@ namespace TrainworksReloaded.Base.Effect
                 .Field(typeof(CardEffectData), "shouldFailToCastIfTestFails")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("fail_to_cast_on_failure", "should_fail_to_cast_if_test_fails").ParseBool()
+                    configuration.GetSection("should_fail_to_cast_if_test_fails").ParseBool()
                         ?? shouldFailToCastIfTestFails
                 );
 

@@ -146,7 +146,7 @@ namespace TrainworksReloaded.Base.Reward
             //boolean
             AccessTools
                 .Field(typeof(RewardData), "_showRewardFlowInEvent")
-                .SetValue(data, configuration.GetDeprecatedSection("show_in_event", "show_reward_flow_in_event").ParseBool() ?? false);
+                .SetValue(data, configuration.GetSection("show_reward_flow_in_event").ParseBool() ?? false);
 
             AccessTools
                 .Field(typeof(RewardData), "ShowRewardAnimationInEvent")
@@ -157,13 +157,13 @@ namespace TrainworksReloaded.Base.Reward
 
             AccessTools
                 .Field(typeof(RewardData), "_showCancelOverride")
-                .SetValue(data, configuration.GetDeprecatedSection("show_cancel", "show_cancel_override").ParseBool() ?? false);
+                .SetValue(data, configuration.GetSection("show_cancel_override").ParseBool() ?? false);
 
             AccessTools
                 .Field(typeof(RewardData), "isUniqueInEndlessMode")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("endless_mode_unique", "is_unique_in_endless_mode").ParseBool() ?? false
+                    configuration.GetSection("is_unique_in_endless_mode").ParseBool() ?? false
                 );
 
             //int[]

@@ -43,7 +43,7 @@ namespace TrainworksReloaded.Base.Map
                         .Field(typeof(RewardNodeData), "OverrideTooltipTitleBody")
                         .SetValue(
                             data,
-                            configuration.GetDeprecatedSection("override_tooltip_with_reward", "override_tooltip_title_body").ParseBool()
+                            configuration.GetSection("override_tooltip_title_body").ParseBool()
                                 ?? false
                         );
 
@@ -51,7 +51,7 @@ namespace TrainworksReloaded.Base.Map
                         .Field(typeof(RewardNodeData), "UseFormattedOverrideTooltipTitle")
                         .SetValue(
                             data,
-                            configuration.GetDeprecatedSection("use_formatted_override_title", "use_formatted_override_tooltip_title").ParseBool()
+                            configuration.GetSection("use_formatted_override_tooltip_title").ParseBool()
                                 ?? false
                         );
 

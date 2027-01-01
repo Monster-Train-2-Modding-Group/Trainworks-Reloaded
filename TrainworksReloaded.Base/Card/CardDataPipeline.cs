@@ -172,7 +172,7 @@ namespace TrainworksReloaded.Base.Card
                 .Field(typeof(CardData), "cardType")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("type", "card_type").ParseCardType() ?? defaultCardType
+                    configuration.GetSection("card_type").ParseCardType() ?? defaultCardType
                 );
 
             var defaultInitCooldown = overrideMode.IsNewContent() ? 0 : (int)AccessTools.Field(typeof(CardData), "cooldownAtSpawn").GetValue(data);
@@ -191,7 +191,7 @@ namespace TrainworksReloaded.Base.Card
             var defaultAbility = (bool)AccessTools.Field(typeof(CardData), "isUnitAbility").GetValue(data);
             AccessTools
                 .Field(typeof(CardData), "isUnitAbility")
-                .SetValue(data, configuration.GetDeprecatedSection("ability", "is_an_ability").ParseBool() ?? defaultAbility);
+                .SetValue(data, configuration.GetSection("is_an_ability").ParseBool() ?? defaultAbility);
 
             var defaultRoomAbility = (bool)AccessTools.Field(typeof(CardData), "isRoomAbility").GetValue(data);
             AccessTools
@@ -224,7 +224,7 @@ namespace TrainworksReloaded.Base.Card
                 (DLC)AccessTools.Field(typeof(CardData), "requiredDLC").GetValue(data);
             AccessTools
                 .Field(typeof(CardData), "requiredDLC")
-                .SetValue(data, configuration.GetDeprecatedSection("dlc", "required_dlc").ParseDLC() ?? defaultDLC);
+                .SetValue(data, configuration.GetSection("required_dlc").ParseDLC() ?? defaultDLC);
 
             var defaultUnlockLevel = overrideMode.IsNewContent() ? 0 :
                 (int)AccessTools.Field(typeof(CardData), "unlockLevel").GetValue(data);
@@ -240,7 +240,7 @@ namespace TrainworksReloaded.Base.Card
                 .Field(typeof(CardData), "ignoreWhenCountingMastery")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("count_for_mastery", "ignore_when_counting_mastery").ParseBool()
+                    configuration.GetSection("ignore_when_counting_mastery").ParseBool()
                         ?? ignoreWhenCountingMastery
                 );
 
@@ -258,7 +258,7 @@ namespace TrainworksReloaded.Base.Card
                 .Field(typeof(CardData), "initialKeyboardTarget")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("target_assist", "initial_keyboard_target").ParseKeyboardTarget()
+                    configuration.GetSection("initial_keyboard_target").ParseKeyboardTarget()
                         ?? initialKeyboardTarget
                 );
 
@@ -267,7 +267,7 @@ namespace TrainworksReloaded.Base.Card
                 .Field(typeof(CardData), "canAbilityTargetOtherFloors")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("ability_effects_other_floors", "can_ability_target_other_floors").ParseBool()
+                    configuration.GetSection("can_ability_target_other_floors").ParseBool()
                         ?? canAbilityTargetOtherFloors
                 );
 

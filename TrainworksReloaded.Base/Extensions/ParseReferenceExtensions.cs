@@ -33,6 +33,17 @@ namespace TrainworksReloaded.Base.Extensions
             }
         }
 
+        public class AssetReferencedObject : ReferencedObject
+        {
+            public bool isVanillaReference = false;
+
+            public AssetReferencedObject(string id, string? mod_reference, bool vanillaAssetReference, IConfigurationSection context) : base(id, mod_reference, context)
+            {
+                isVanillaReference = vanillaAssetReference;
+            }
+        }
+
+
         /// <summary>
         /// Parses an id/mod_reference pair or an id
         /// </summary>
@@ -75,18 +86,18 @@ namespace TrainworksReloaded.Base.Extensions
             return section.GetChildren().Select(x => x.ParseReferenceWithCount()).Where(x => x != null).Cast<(ReferencedObject, int)>();
         }
 
-        public static ReferencedObject? ParseAssetReference(this IConfigurationSection section)
+        public static AssetReferencedObject? ParseAssetReference(this IConfigurationSection section)
         {
             var reference = section.ParseReference();
             if (reference != null)
-                return reference;
+                return new AssetReferencedObject(reference.id, reference.mod_reference, false, reference.context);
 
             string? id = section.GetSection("asset_guid").Value;
 
             if (id.IsNullOrEmpty() || id == "null")
                 return null;
 
-            return new ReferencedObject(id!, null, section);
+            return new AssetReferencedObject(id!, null, true, section);
         }
     }
 }

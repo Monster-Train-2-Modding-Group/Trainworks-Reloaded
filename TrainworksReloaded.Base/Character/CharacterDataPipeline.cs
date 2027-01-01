@@ -139,7 +139,7 @@ namespace TrainworksReloaded.Base.Character
                 .Field(typeof(CharacterData), "blockVisualSizeIncrease")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("block_size_increase", "block_visual_size_increase").ParseBool()
+                    configuration.GetSection("block_visual_size_increase").ParseBool()
                         ?? blockVisualSizeIncrease
                 );
 
@@ -193,7 +193,7 @@ namespace TrainworksReloaded.Base.Character
                 .Field(typeof(CharacterData), "loopsBetweenTrainFloors")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("loops_between_floors", "loops_between_train_floors").ParseBool()
+                    configuration.GetSection("loops_between_train_floors").ParseBool()
                         ?? loopsBetweenTrainFloors
                 );
 
@@ -234,7 +234,7 @@ namespace TrainworksReloaded.Base.Character
             var isPyreHeart = copyData.IsPyreHeart();
             AccessTools
                 .Field(typeof(CharacterData), "isPyreHeart")
-                .SetValue(data, configuration.GetDeprecatedSection("is_pyre", "is_pyre_heart").ParseBool() ?? isPyreHeart);
+                .SetValue(data, configuration.GetSection("is_pyre_heart").ParseBool() ?? isPyreHeart);
 
             var disableInDailyChallenges = copyData.GetDisableInDailyChallenges();
             AccessTools
@@ -278,7 +278,7 @@ namespace TrainworksReloaded.Base.Character
                 .Field(typeof(CharacterData), "equipmentLimit")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("equip_limit", "equipment_limit").ParseInt() ?? equipmentLimit
+                    configuration.GetSection("equipment_limit").ParseInt() ?? equipmentLimit
                 );
 
             //attack phase
@@ -287,7 +287,7 @@ namespace TrainworksReloaded.Base.Character
                 .Field(typeof(CharacterData), "validBossAttackPhase")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("valid_attack_phase", "valid_boss_attack_phase").ParseAttackPhase()
+                    configuration.GetSection("valid_boss_attack_phase").ParseAttackPhase()
                         ?? validBossAttackPhase
                 );
 
@@ -307,7 +307,7 @@ namespace TrainworksReloaded.Base.Character
                 .Field(typeof(CharacterData), "bossTitanAffinity")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("titan_affinity", "boss_titan_affinity").ParseTitanAffinity()
+                    configuration.GetSection("boss_titan_affinity").ParseTitanAffinity()
                         ?? bossTitanAffinity
                 );
 
@@ -315,7 +315,7 @@ namespace TrainworksReloaded.Base.Character
             var tooltips = (List<String>)copyData.GetCharacterLoreTooltipKeys() ?? [];
             if (copyData != data)
                 tooltips = [.. tooltips];
-            var loreTooltipsSection = configuration.GetDeprecatedSection("character_lore_tooltips", "lore_tooltips");
+            var loreTooltipsSection = configuration.GetSection("lore_tooltips");
             if (overrideMode == OverrideMode.Replace && loreTooltipsSection.Exists())
             {
                 tooltips.Clear();

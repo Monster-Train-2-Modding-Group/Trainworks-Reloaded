@@ -173,7 +173,7 @@ namespace TrainworksReloaded.Base.Card
                 .SetValue(data, SharedMasteryCards);
 
             //handle linked mastery card
-            var MasteryCardConfig = configuration.GetDeprecatedSection("mastery_card", "linked_mastery_card");
+            var MasteryCardConfig = configuration.GetSection("linked_mastery_card");
             var MasteryCardRef = MasteryCardConfig.ParseReference();
             if (MasteryCardRef != null)
             {
@@ -189,22 +189,36 @@ namespace TrainworksReloaded.Base.Card
                     .SetValue(data, null);
             }
 
-            //handle art (required field so don't allow override with null)
-            var cardArtReference = configuration.GetDeprecatedSection("card_art_reference", "card_art").ParseAssetReference();
+            //handle art (required field fo if not given generate a GameObject for it anyway)
+            var cardArtReference = configuration.GetSection("card_art").ParseAssetReference();
             if (cardArtReference != null)
             {
                 if (
                     assetReferenceRegister.TryLookupId(
                         cardArtReference.ToId(key, TemplateConstants.GameObject, TemplateConstants.SubtemplateGameObjectCardArt),
                         out var gameObject,
-                        out var _,
+                        out var modded,
                         cardArtReference.context
                     )
                 )
                 {
-                    AccessTools
-                        .Field(typeof(CardData), "cardArtPrefabVariantRef")
-                        .SetValue(data, gameObject);
+                    // If a ReferencedObject <id, mod_reference>, but we returned a reference to the game's addressable assets, then this is an error.
+                    if (!cardArtReference.isVanillaReference && !modded.Value)
+                    {
+                        logger.Log(LogLevel.Warning, $"Card {key} {definition.Id} the card_art given was not found, perhaps you misspelled \"{cardArtReference.id}\"?. Generating a Dummy CardArt for it.");
+                        var fake = GameObject.Instantiate(fallbackDataProvider.FallbackData.GetDefaultCardPrefab(), null);
+                        fake.name = key.GetId(TemplateConstants.GameObject, TemplateConstants.SubtemplateGameObjectCardArt, definition.Id);
+                        gameObjectRegister.Register(definition.Key, fake);
+                        assetReferenceRegister.TryLookupId(fake.name, out var assetReference, out var _);
+                        AccessTools.Field(typeof(CardData), "cardArtPrefabVariantRef").SetValue(data, assetReference);
+                    }
+                    else
+                    {
+                        AccessTools
+                            .Field(typeof(CardData), "cardArtPrefabVariantRef")
+                            .SetValue(data, gameObject);
+                    }
+
                 }
             }
             else if (data.IsUnitAbility() || data.IsRoomAbility())
@@ -213,7 +227,7 @@ namespace TrainworksReloaded.Base.Card
             }
             else if (overrideMode.IsNewContent())
             {
-                logger.Log(LogLevel.Warning, $"Card {key} {definition.Id} is missing card_art. Generating a GameObject for it.");
+                logger.Log(LogLevel.Warning, $"Card {key} {definition.Id} is missing card_art. Generating a Dummy CardArt GameObject for it.");
                 var fake = GameObject.Instantiate(fallbackDataProvider.FallbackData.GetDefaultCardPrefab(), null);
                 fake.name = key.GetId(TemplateConstants.GameObject, TemplateConstants.SubtemplateGameObjectCardArt, definition.Id);
                 gameObjectRegister.Register(definition.Key, fake);
@@ -349,7 +363,7 @@ namespace TrainworksReloaded.Base.Card
             AccessTools.Field(typeof(CardData), "effectTriggers").SetValue(data, effectTriggers);
 
             // Do not allow the vfx to be set to null. As they are soft required. If not set then they are set to a Default VFX. Setting to null will crash the game.
-            var offCooldownVFXReference = configuration.GetDeprecatedSection("vfx", "off_cooldown_vfx").ParseReference();
+            var offCooldownVFXReference = configuration.GetSection("off_cooldown_vfx").ParseReference();
             if (newlyCreatedContent || offCooldownVFXReference != null)
             {
                 var id = offCooldownVFXReference?.ToId(key, TemplateConstants.Vfx) ?? "";

@@ -95,7 +95,7 @@ namespace TrainworksReloaded.Base.Trait
                 .Field(typeof(CardTraitData), "paramCardType")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("card_type", "param_card_type").ParseCardTypeTarget() ?? paramCardType
+                    configuration.GetSection("param_card_type").ParseCardTypeTarget() ?? paramCardType
                 );
 
             var paramEntryDuration = CardStatistics.EntryDuration.ThisTurn;
@@ -103,7 +103,7 @@ namespace TrainworksReloaded.Base.Trait
                 .Field(typeof(CardTraitData), "paramEntryDuration")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("entry_duraction", "param_entry_duration").ParseEntryDuration()
+                    configuration.GetSection("param_entry_duration").ParseEntryDuration()
                         ?? paramEntryDuration
                 );
 

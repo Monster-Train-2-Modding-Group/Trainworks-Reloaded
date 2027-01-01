@@ -204,7 +204,7 @@ namespace TrainworksReloaded.Base.Character
                 AccessTools.Field(typeof(CharacterData), "deathVFX").SetValue(data, death_vfx);
             }
 
-            var bossSpellCastVFXReference = configuration.GetDeprecatedSection("boss_cast_vfx", "boss_spell_cast_vfx").ParseReference();
+            var bossSpellCastVFXReference = configuration.GetSection("boss_spell_cast_vfx").ParseReference();
             AccessTools.Field(typeof(CharacterData), "bossSpellCastVFX").SetValue(data, copyData.GetBossSpellCastVfx());
             if (overrideMode.IsNewContent() || bossSpellCastVFXReference != null)
             {
@@ -376,7 +376,7 @@ namespace TrainworksReloaded.Base.Character
                 .Field(typeof(CharacterData), "roomModifiers")
                 .SetValue(data, roomModifiers);
 
-            var relicConfig = configuration.GetDeprecatedSection("enemy_relic_data", "enemy_relic");
+            var relicConfig = configuration.GetSection("enemy_relic");
             AccessTools.Field(typeof(CharacterData), "enemyRelicData").SetValue(data, copyData.GetEnemyRelicData());
             var relicReference = relicConfig.ParseReference();
             if (relicReference != null)

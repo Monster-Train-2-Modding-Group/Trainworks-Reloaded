@@ -228,7 +228,7 @@ namespace TrainworksReloaded.Base.Class
             var classUnlockPreviewTexts =
                 (List<string>)
                     AccessTools.Field(typeof(ClassData), "classUnlockPreviewTexts").GetValue(data);
-            var previews = configuration.GetDeprecatedSection("class_preview_texts", "class_unlock_preview_texts");
+            var previews = configuration.GetSection("class_unlock_preview_texts");
             if (overrideMode == OverrideMode.Replace && previews.Exists())
             {
                 classUnlockPreviewTexts.Clear();

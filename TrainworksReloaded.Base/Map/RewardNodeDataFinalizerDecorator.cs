@@ -93,7 +93,7 @@ namespace TrainworksReloaded.Base.Map
             logger.Log(LogLevel.Info, $"Finalizing Reward Node Data {definition.Key} {definition.Id} path: {configuration.GetPath()}...");
 
             //class
-            var required_class = configuration.GetDeprecatedSection("required_class", "class").ParseReference();
+            var required_class = configuration.GetSection("class").ParseReference();
             ClassData? classData = null;
             if (
                 required_class != null

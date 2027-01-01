@@ -146,7 +146,7 @@ namespace TrainworksReloaded.Base.Map
             //boolean
             AccessTools
                 .Field(typeof(MapNodeData), "isBannerNode")
-                .SetValue(data, configuration.GetDeprecatedSection("is_banner", "is_banner_node").ParseBool() ?? false);
+                .SetValue(data, configuration.GetSection("is_banner_node").ParseBool() ?? false);
 
             AccessTools
                 .Field(typeof(MapNodeData), "isSoulSaviorUpgradedNode")
@@ -154,24 +154,22 @@ namespace TrainworksReloaded.Base.Map
 
             AccessTools
                 .Field(typeof(MapNodeData), "usePyreHeartHpTooltipKey")
-                .SetValue(data, configuration.GetDeprecatedSection("use_hp_tooltip", "use_pyre_hp_tooltip").ParseBool() ?? false);
+                .SetValue(data, configuration.GetSection("use_pyre_hp_tooltip").ParseBool() ?? false);
 
             AccessTools
                 .Field(typeof(MapNodeData), "updateMapIconImmediatelyOnClick")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("updated_map_icon_on_click", "update_map_icon_immediately_on_click").ParseBool() ?? false
+                    configuration.GetSection("update_map_icon_immediately_on_click").ParseBool() ?? false
                 );
 
-            //dlc
             AccessTools
                 .Field(typeof(MapNodeData), "requiredDlc")
-                .SetValue(data, configuration.GetDeprecatedSection("dlc", "required_dlc").ParseDLC() ?? ShinyShoe.DLC.None);
+                .SetValue(data, configuration.GetSection("required_dlc").ParseDLC() ?? ShinyShoe.DLC.None);
 
-            //skip settings
             AccessTools
                 .Field(typeof(MapNodeData), "skipCheckSettings")
-                .SetValue(data, configuration.GetDeprecatedSection("skip_settings", "skip_check_settings").ParseSkipSettings() ?? 0);
+                .SetValue(data, configuration.GetSection("skip_check_settings").ParseSkipSettings() ?? 0);
 
             service.Register(name, data);
 

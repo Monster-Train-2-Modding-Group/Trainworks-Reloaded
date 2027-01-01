@@ -212,7 +212,6 @@ namespace TrainworksReloaded.Base.Prefab
                         if (gameobject.name == identifier)
                         {
                             lookup = gameobject;
-                            IsModded = true;
                             return true;
                         }
                     }

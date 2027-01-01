@@ -206,7 +206,7 @@ namespace TrainworksReloaded.Base.CardUpgrade
                 .Field(typeof(CardUpgradeData), "restrictSizeToRoomCapacity")
                 .SetValue(
                     data,
-                    configuration.GetDeprecatedSection("restrict_to_room_capacity", "restrict_size_to_room_capacity").ParseBool()
+                    configuration.GetSection("restrict_size_to_room_capacity").ParseBool()
                         ?? restrictSizeToRoomCapacity
                 );
 

@@ -85,7 +85,7 @@ namespace TrainworksReloaded.Base.Reward
                 AccessTools.Field(typeof(RewardData), "_requiresRelic").SetValue(data, relic);
             }
 
-            var sfxCueReference = configuration.GetDeprecatedSection("collect_cue", "collect_sfx_cue").ParseReference();
+            var sfxCueReference = configuration.GetSection("collect_sfx_cue").ParseReference();
             var sfxCue = data.CollectSFXCueName ?? "";
             if (sfxCueReference != null)
             {

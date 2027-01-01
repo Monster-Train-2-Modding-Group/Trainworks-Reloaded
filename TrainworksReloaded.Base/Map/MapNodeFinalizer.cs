@@ -102,7 +102,7 @@ namespace TrainworksReloaded.Base.Map
             }
 
             var mapNodes = new List<MapNodeData>();
-            var mapNodeReferences = configuration.GetDeprecatedSection("ignore_if_present", "ignore_if_nodes_present")
+            var mapNodeReferences = configuration.GetSection("ignore_if_nodes_present")
                 .GetChildren()
                 .Select(x => x.ParseReference())
                 .Where(x => x != null)
@@ -122,7 +122,7 @@ namespace TrainworksReloaded.Base.Map
             }
             AccessTools.Field(typeof(MapNodeData), "ignoreIfNodesPresent").SetValue(data, mapNodes);
 
-            var mapPoolReferences = configuration.GetDeprecatedSection("map_pools", "pools")
+            var mapPoolReferences = configuration.GetSection("pools")
                 .GetChildren()
                 .Select(x => x.ParseReference())
                 .Where(x => x != null)
@@ -150,7 +150,7 @@ namespace TrainworksReloaded.Base.Map
             }
 
             var sfxCue = data.GetNodeSelectedSfxCue() ?? "";
-            var sfxCueReference = configuration.GetDeprecatedSection("node_selection_cue", "node_selected_sfx_cue").ParseReference();
+            var sfxCueReference = configuration.GetSection("node_selected_sfx_cue").ParseReference();
             if (sfxCueReference != null)
             {
                 if (soundCueRegister.TryLookupName(sfxCueReference.ToId(key, TemplateConstants.SoundCueDefinition), out var sound, out var _, sfxCueReference.context))
